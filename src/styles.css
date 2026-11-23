@@ -1174,8 +1174,52 @@ html.intro-open, html.intro-open body { overflow: hidden; }
   .intro-controls { top: 8px; left: 8px; right: 8px; }
   .intro-btn { padding: 8px 12px; font-size: 13px; gap: 6px; }
 }
+.intro-lang {
+  width: min(440px, 100%);
+  background: var(--card);
+  border-radius: 24px;
+  padding: 32px 28px 22px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  animation: intro-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.intro-lang-mark { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 16px; object-fit: cover; }
+.intro-lang h2 { font-size: 24px; font-weight: 800; color: var(--primary); line-height: 1.25; }
+.intro-lang h2 span { display: block; font-size: 17px; font-weight: 600; color: var(--muted-foreground); margin-top: 4px; }
+.intro-lang-options { display: grid; gap: 12px; margin: 24px 0 14px; }
+.intro-lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+.intro-lang-btn:hover { border-color: var(--teal); background: var(--card); transform: translateY(-1px); }
+.intro-lang-btn:focus-visible { outline: 3px solid var(--teal-light); outline-offset: 2px; }
+.intro-lang-code {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.intro-lang-skip { background: none; border: 0; padding: 8px; color: var(--muted-foreground); font-weight: 700; font-size: 14px; cursor: pointer; }
+.intro-lang-skip:hover { color: var(--primary); }
 @media (prefers-reduced-motion: reduce) {
-  .intro-overlay, .intro-overlay.is-closing, .intro-frame { animation: none; }
+  .intro-overlay, .intro-overlay.is-closing, .intro-frame, .intro-lang { animation: none; }
 }
 
 /* ---------- Work (staff support tools) ---------- */
