@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n.jsx';
+import StoreButtons from './StoreButtons.jsx';
 
 const SEEN_KEY = 'nata-intro-seen';
 
@@ -113,7 +114,7 @@ export default function IntroVideo() {
       className={`intro-overlay${closing ? ' is-closing' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label={choice ? t('intro.label') : 'Choose your language · Choisissez votre langue'}
+      aria-label={choice ? t('intro.label') : 'Choose your language or get the app · Choisissez votre langue ou téléchargez l’app'}
     >
       {!choice ? (
         <div className="intro-lang">
@@ -139,6 +140,16 @@ export default function IntroVideo() {
               </button>
             ))}
           </div>
+          <p className="intro-lang-or">
+            <span>Or get the app · Ou téléchargez l’app</span>
+          </p>
+          <StoreButtons
+            className="intro-stores"
+            labels={{
+              appStore: { small: t('home.cta.appStore.small'), big: t('home.cta.appStore.big') },
+              googlePlay: { small: t('home.cta.googlePlay.small'), big: t('home.cta.googlePlay.big') },
+            }}
+          />
           <button type="button" className="intro-lang-skip" onClick={close}>
             Skip · Passer
           </button>
