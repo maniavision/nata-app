@@ -946,6 +946,9 @@ h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.01em
 .sort-btn:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; border-radius: 4px; }
 .sort-arrow { font-size: 9px; opacity: 0.45; }
 .sort-btn.active .sort-arrow { opacity: 1; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; margin-top: 4px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted-foreground); }
+.pager-buttons { display: flex; align-items: center; gap: 12px; }
+.pager-page { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 520px) {
   .filter { flex: 1 1 140px; }
   .filter select { min-width: 0; width: 100%; }

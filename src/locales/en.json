@@ -1430,6 +1430,13 @@
     "noMatch": "No users match these filters.",
     "errors": {
       "notInstalled": "The user list isn't set up in the database yet (staff_users is missing)."
+    },
+    "pager": {
+      "label": "Pages",
+      "range": "{from}–{to} of {total}",
+      "page": "Page {n} of {total}",
+      "previous": "Previous",
+      "next": "Next"
     }
   }
 }

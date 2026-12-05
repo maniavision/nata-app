@@ -5,6 +5,7 @@ import { useFormatters } from '../format.js';
 import StaffPage from '../components/StaffPage.jsx';
 
 const LIMIT = 5000; // the most staff_users returns
+const PAGE_SIZE = 15;
 const STATUSES = ['verified', 'pending', 'unverified', 'rejected'];
 const PILL = { verified: 'pill-teal', pending: 'pill-muted', rejected: 'pill-coral', unverified: 'pill-muted' };
 
@@ -102,6 +103,15 @@ function UsersContent({ demoUsers, reload, onFetching }) {
     });
   }, [shown, sort, fmt, statusLabel, lang]);
 
+  // 15 rows a page; any change to the filters, search or sort goes back to page 1.
+  const [page, setPage] = useState(1);
+  useEffect(() => setPage(1), [status, country, query, sort]);
+  const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  const current = Math.min(page, pages);
+  const pageRows = sorted.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  const firstRow = (current - 1) * PAGE_SIZE + 1;
+  const lastRow = firstRow + pageRows.length - 1;
+
   const COLUMNS = [
     ['first_name', 'firstName'],
     ['last_name', 'lastName'],
@@ -182,7 +192,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {sorted.map((u) => (
+                    {pageRows.map((u) => (
                       <tr key={u.id}>
                         <td>{u.first_name || '–'}</td>
                         <td>{u.last_name || '–'}</td>
@@ -200,6 +210,27 @@ function UsersContent({ demoUsers, reload, onFetching }) {
                   </tbody>
                 </table>
               </div>
+              {pages > 1 && (
+                <nav className="pager" aria-label={t('users.pager.label')}>
+                  <span className="pager-range">
+                    {t('users.pager.range')
+                      .replace('{from}', fmt.number(firstRow))
+                      .replace('{to}', fmt.number(lastRow))
+                      .replace('{total}', fmt.number(sorted.length))}
+                  </span>
+                  <div className="pager-buttons">
+                    <button type="button" className="btn-secondary btn-small" onClick={() => setPage(current - 1)} disabled={current === 1}>
+                      {t('users.pager.previous')}
+                    </button>
+                    <span className="pager-page" aria-live="polite">
+                      {t('users.pager.page').replace('{n}', fmt.number(current)).replace('{total}', fmt.number(pages))}
+                    </span>
+                    <button type="button" className="btn-secondary btn-small" onClick={() => setPage(current + 1)} disabled={current === pages}>
+                      {t('users.pager.next')}
+                    </button>
+                  </div>
+                </nav>
+              )}
             </section>
           ) : (
             <div className="dash-card empty-card">

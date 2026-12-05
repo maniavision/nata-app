@@ -1430,6 +1430,13 @@
     "noMatch": "Ningún usuario coincide con estos filtros.",
     "errors": {
       "notInstalled": "La lista de usuarios aún no está en la base de datos (falta staff_users)."
+    },
+    "pager": {
+      "label": "Páginas",
+      "range": "{from}–{to} de {total}",
+      "page": "Página {n} de {total}",
+      "previous": "Anterior",
+      "next": "Siguiente"
     }
   }
 }

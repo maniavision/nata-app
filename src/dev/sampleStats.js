@@ -380,6 +380,15 @@ export function sampleUsers() {
     ['Fatou', 'Ndiaye', 'SN', 'rejected', 9], ['Ngozi', 'Eze', 'NG', 'verified', 15],
     ['James', 'Carter', 'GB', 'pending', 21], ['Lucía', 'Gómez', 'ES', 'verified', 30],
     ['Tunde', null, null, 'unverified', 44],
+    ...['Aïcha', 'Bisi', 'Yaw', 'Marie', 'Sipho', 'Zainab', 'Pierre', 'Ama', 'Ifeoma', 'Moussa',
+      'Grace', 'Kofi', 'Elena', 'Oumar', 'Thandi', 'Femi', 'Awa', 'Noah', 'Esi', 'Ibrahim',
+      'Nadia', 'Chidi', 'Léa', 'Musa', 'Adjoa', 'Samuel', 'Khadija', 'Tobi', 'Rose', 'Yusuf'].map((name, i) => [
+      name,
+      ['Bello', 'Koné', 'Owusu', 'Dubois', 'Dlamini', 'Sow', 'Laurent', 'Asante', 'Nwosu', 'Traoré'][i % 10],
+      ['NG', 'GH', 'SN', 'FR', 'ZA', 'CI', 'GB', 'US', 'CM', 'KE'][i % 10],
+      ['verified', 'pending', 'verified', 'unverified', 'verified', 'rejected'][i % 6],
+      50 + i * 4,
+    ]),
   ].map(([first_name, last_name, country, verification_status, d], i) => ({
     id: String(i + 1), first_name, last_name, country, verification_status, created_at: at(d),
   }));
