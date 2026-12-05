@@ -371,3 +371,16 @@ export const sampleMetricsDemo = {
   },
   float: sampleFloat,
 };
+
+export function sampleUsers() {
+  const at = (d) => new Date(Date.now() - d * 86400000).toISOString();
+  return [
+    ['Amara', 'Diallo', 'SN', 'verified', 1], ['Kwame', 'Mensah', 'GH', 'pending', 2],
+    ['Chloé', 'Martin', 'FR', 'verified', 4], ['David', 'Okafor', 'NG', 'unverified', 6],
+    ['Fatou', 'Ndiaye', 'SN', 'rejected', 9], ['Ngozi', 'Eze', 'NG', 'verified', 15],
+    ['James', 'Carter', 'GB', 'pending', 21], ['Lucía', 'Gómez', 'ES', 'verified', 30],
+    ['Tunde', null, null, 'unverified', 44],
+  ].map(([first_name, last_name, country, verification_status, d], i) => ({
+    id: String(i + 1), first_name, last_name, country, verification_status, created_at: at(d),
+  }));
+}
