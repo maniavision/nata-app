@@ -639,6 +639,7 @@
     "tabsLabel": "Páginas del equipo",
     "tabs": {
       "overview": "Resumen",
+      "users": "Usuarios",
       "kpis": "Métricas clave",
       "feedback": "Opiniones sobre la app",
       "routes": "Alertas de rutas",
@@ -1398,6 +1399,37 @@
       "unlockConfirm": "{name} recibe 5 intentos más para el código de entrega. Confirma que el viajero está con el artículo antes de desbloquear.",
       "confirmUnlock": "Confirmar desbloqueo",
       "unlocked": "Entrega desbloqueada."
+    }
+  },
+  "users": {
+    "title": "Usuarios",
+    "subtitle": "Todos los miembros con cuenta, los más recientes primero. Las cuentas eliminadas no aparecen.",
+    "filters": {
+      "status": "Verificación",
+      "allStatuses": "Todos los estados",
+      "country": "País",
+      "allCountries": "Todos los países",
+      "search": "Buscar",
+      "searchPlaceholder": "Nombre o apellido"
+    },
+    "columns": {
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "country": "País",
+      "status": "Verificación",
+      "createdAt": "Creado el"
+    },
+    "status": {
+      "verified": "Verificado",
+      "pending": "Pendiente",
+      "unverified": "Sin verificar",
+      "rejected": "Rechazado"
+    },
+    "count": "{n} de {total} usuarios",
+    "empty": "Aún no hay miembros.",
+    "noMatch": "Ningún usuario coincide con estos filtros.",
+    "errors": {
+      "notInstalled": "La lista de usuarios aún no está en la base de datos (falta staff_users)."
     }
   }
 }

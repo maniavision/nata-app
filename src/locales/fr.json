@@ -639,6 +639,7 @@
     "tabsLabel": "Pages de l'équipe",
     "tabs": {
       "overview": "Vue d'ensemble",
+      "users": "Utilisateurs",
       "kpis": "Indicateurs clés",
       "feedback": "Avis sur l'app",
       "routes": "Alertes trajets",
@@ -1398,6 +1399,37 @@
       "unlockConfirm": "{name} obtient 5 nouveaux essais pour le code de livraison. Vérifiez que le voyageur est avec l'article avant de débloquer.",
       "confirmUnlock": "Confirmer le déblocage",
       "unlocked": "Livraison débloquée."
+    }
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "subtitle": "Tous les membres inscrits, les plus récents d'abord. Les comptes supprimés n'apparaissent pas.",
+    "filters": {
+      "status": "Vérification",
+      "allStatuses": "Tous les statuts",
+      "country": "Pays",
+      "allCountries": "Tous les pays",
+      "search": "Rechercher",
+      "searchPlaceholder": "Prénom ou nom"
+    },
+    "columns": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "country": "Pays",
+      "status": "Vérification",
+      "createdAt": "Créé le"
+    },
+    "status": {
+      "verified": "Vérifié",
+      "pending": "En attente",
+      "unverified": "Non vérifié",
+      "rejected": "Refusé"
+    },
+    "count": "{n} sur {total} utilisateurs",
+    "empty": "Aucun membre pour l'instant.",
+    "noMatch": "Aucun utilisateur ne correspond à ces filtres.",
+    "errors": {
+      "notInstalled": "La liste des utilisateurs n'est pas encore installée dans la base (staff_users manque)."
     }
   }
 }

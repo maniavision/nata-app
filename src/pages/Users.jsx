@@ -1,0 +1,213 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useI18n } from '../i18n.jsx';
+import { supabase } from '../supabase.js';
+import { useFormatters } from '../format.js';
+import StaffPage from '../components/StaffPage.jsx';
+
+const LIMIT = 5000; // the most staff_users returns
+const STATUSES = ['verified', 'pending', 'unverified', 'rejected'];
+const PILL = { verified: 'pill-teal', pending: 'pill-muted', rejected: 'pill-coral', unverified: 'pill-muted' };
+
+// Members (nata.profiles, deleted accounts left out), newest first. Staff only.
+export default function Users({ demoUsers = null }) {
+  const { t } = useI18n();
+  const [reload, setReload] = useState(0);
+  const [fetching, setFetching] = useState(false);
+  return (
+    <StaffPage
+      demo={Boolean(demoUsers)}
+      title={t('users.title')}
+      actions={
+        <button type="button" className="btn-secondary btn-small" onClick={() => setReload((n) => n + 1)} disabled={fetching}>
+          {fetching ? t('dashboard.refreshing') : t('dashboard.refresh')}
+        </button>
+      }
+    >
+      <UsersContent demoUsers={demoUsers} reload={reload} onFetching={setFetching} />
+    </StaffPage>
+  );
+}
+
+function UsersContent({ demoUsers, reload, onFetching }) {
+  const { t, lang } = useI18n();
+  const fmt = useFormatters(lang);
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState('');
+  const [status, setStatus] = useState('');
+  const [country, setCountry] = useState('');
+  const [query, setQuery] = useState('');
+
+  const load = useCallback(async () => {
+    setError('');
+    if (demoUsers) {
+      setItems(demoUsers());
+      return;
+    }
+    onFetching(true);
+    const { data, error: err } = await supabase.rpc('staff_users', { p_limit: LIMIT });
+    onFetching(false);
+    if (err) {
+      setError(err.code === 'PGRST202' ? t('users.errors.notInstalled') : t('dashboard.errors.loadFailed'));
+      return;
+    }
+    setItems(data ?? []);
+  }, [demoUsers, onFetching, t]);
+
+  useEffect(() => {
+    load();
+  }, [load, reload]);
+
+  const countryName = useCallback((iso) => (iso ? fmt.country(iso) : t('dashboard.countries.notSet')), [fmt, t]);
+
+  const countries = useMemo(
+    () =>
+      [...new Set((items ?? []).map((u) => u.country ?? ''))]
+        .map((iso) => ({ iso, name: countryName(iso) }))
+        .sort((a, b) => a.name.localeCompare(b.name, lang)),
+    [items, countryName, lang],
+  );
+
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return (items ?? []).filter(
+      (u) =>
+        (!status || u.verification_status === status) &&
+        (!country || (u.country ?? '') === (country === '??' ? '' : country)) &&
+        (!q || `${u.first_name ?? ''} ${u.last_name ?? ''}`.toLowerCase().includes(q)),
+    );
+  }, [items, status, country, query]);
+
+  const statusLabel = useCallback((s) => (STATUSES.includes(s) ? t(`users.status.${s}`) : s), [t]);
+
+  // Newest first until a header is clicked; clicking the sorted column again flips the order.
+  const [sort, setSort] = useState({ key: 'created_at', dir: 'desc' });
+  const toggleSort = (key) =>
+    setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'created_at' ? 'desc' : 'asc' }));
+
+  const sorted = useMemo(() => {
+    const text = {
+      first_name: (u) => u.first_name,
+      last_name: (u) => u.last_name,
+      country: (u) => (u.country ? fmt.country(u.country) : null),
+      verification_status: (u) => statusLabel(u.verification_status),
+    }[sort.key];
+    const sign = sort.dir === 'asc' ? 1 : -1;
+    return [...shown].sort((a, b) => {
+      if (!text) return sign * (new Date(a.created_at) - new Date(b.created_at));
+      const x = text(a);
+      const y = text(b);
+      // Blank names and countries always go last, whichever way the column is sorted.
+      if (!x || !y) return !x === !y ? 0 : x ? -1 : 1;
+      return sign * x.localeCompare(y, lang, { sensitivity: 'base' });
+    });
+  }, [shown, sort, fmt, statusLabel, lang]);
+
+  const COLUMNS = [
+    ['first_name', 'firstName'],
+    ['last_name', 'lastName'],
+    ['country', 'country'],
+    ['verification_status', 'status'],
+    ['created_at', 'createdAt'],
+  ];
+
+  return (
+    <>
+      <p className="dash-updated">{t('users.subtitle')}</p>
+
+      <div className="filter-bar">
+        <label className="filter">
+          <span>{t('users.filters.status')}</span>
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">{t('users.filters.allStatuses')}</option>
+            {STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {statusLabel(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="filter">
+          <span>{t('users.filters.country')}</span>
+          <select value={country} onChange={(e) => setCountry(e.target.value)}>
+            <option value="">{t('users.filters.allCountries')}</option>
+            {countries.map((c) => (
+              <option key={c.iso || '??'} value={c.iso || '??'}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="filter filter-grow">
+          <span>{t('users.filters.search')}</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('users.filters.searchPlaceholder')}
+          />
+        </label>
+      </div>
+
+      {error && (
+        <p className="auth-error" role="alert">
+          {error}
+        </p>
+      )}
+      {!items && !error && <p className="dash-loading">{t('dashboard.loading')}</p>}
+
+      {items && (
+        <>
+          <p className="period-note">
+            {t('users.count').replace('{n}', fmt.number(shown.length)).replace('{total}', fmt.number(items.length))}
+          </p>
+          {shown.length ? (
+            <section className="dash-card">
+              <div className="table-scroll">
+                <table className="dash-table static">
+                  <thead>
+                    <tr>
+                      {COLUMNS.map(([key, label]) => {
+                        const active = sort.key === key;
+                        return (
+                          <th key={key} aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                            <button type="button" className={`sort-btn${active ? ' active' : ''}`} onClick={() => toggleSort(key)}>
+                              {t(`users.columns.${label}`)}
+                              <span className="sort-arrow" aria-hidden="true">
+                                {active ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}
+                              </span>
+                            </button>
+                          </th>
+                        );
+                      })}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sorted.map((u) => (
+                      <tr key={u.id}>
+                        <td>{u.first_name || '–'}</td>
+                        <td>{u.last_name || '–'}</td>
+                        <td>{countryName(u.country)}</td>
+                        <td>
+                          <span className={`pill ${PILL[u.verification_status] ?? 'pill-muted'}`}>
+                            {statusLabel(u.verification_status)}
+                          </span>
+                        </td>
+                        <td>
+                          <time dateTime={u.created_at}>{fmt.dateTime(u.created_at)}</time>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : (
+            <div className="dash-card empty-card">
+              <p>{items.length ? t('users.noMatch') : t('users.empty')}</p>
+            </div>
+          )}
+        </>
+      )}
+    </>
+  );
+}

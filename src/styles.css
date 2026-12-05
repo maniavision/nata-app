@@ -939,6 +939,13 @@ h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.01em
 .dash-table tbody tr { cursor: pointer; }
 .dash-table tbody tr:hover td { background: var(--background); }
 .dash-table tr.selected td { background: var(--green-bg); }
+.dash-table.static tbody tr { cursor: default; }
+.dash-table.static td { white-space: nowrap; }
+.sort-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; white-space: nowrap; }
+.sort-btn:hover, .sort-btn.active { color: var(--foreground); }
+.sort-btn:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; border-radius: 4px; }
+.sort-arrow { font-size: 9px; opacity: 0.45; }
+.sort-btn.active .sort-arrow { opacity: 1; }
 @media (max-width: 520px) {
   .filter { flex: 1 1 140px; }
   .filter select { min-width: 0; width: 100%; }

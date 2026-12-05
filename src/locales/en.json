@@ -639,6 +639,7 @@
     "tabsLabel": "Staff pages",
     "tabs": {
       "overview": "Overview",
+      "users": "Users",
       "kpis": "Key metrics",
       "feedback": "App feedback",
       "routes": "Route alerts",
@@ -1398,6 +1399,37 @@
       "unlockConfirm": "{name} gets 5 more attempts at the delivery code. Confirm the traveler is with the item before unlocking.",
       "confirmUnlock": "Confirm unlock",
       "unlocked": "Delivery unlocked."
+    }
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Every member with an account, newest first. Deleted accounts are left out.",
+    "filters": {
+      "status": "Verification",
+      "allStatuses": "All statuses",
+      "country": "Country",
+      "allCountries": "All countries",
+      "search": "Search",
+      "searchPlaceholder": "First or last name"
+    },
+    "columns": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "country": "Country",
+      "status": "Verification",
+      "createdAt": "Created at"
+    },
+    "status": {
+      "verified": "Verified",
+      "pending": "Pending",
+      "unverified": "Not verified",
+      "rejected": "Rejected"
+    },
+    "count": "{n} of {total} users",
+    "empty": "No members yet.",
+    "noMatch": "No users match these filters.",
+    "errors": {
+      "notInstalled": "The user list isn't set up in the database yet (staff_users is missing)."
     }
   }
 }
