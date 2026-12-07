@@ -1198,6 +1198,7 @@
   "intro": {
     "label": "Nata introduction video",
     "skip": "Skip video",
+    "skipIn": "Skip in",
     "soundOn": "Turn on sound",
     "soundOff": "Mute"
   },

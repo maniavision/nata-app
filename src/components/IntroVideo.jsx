@@ -4,6 +4,11 @@ import StoreButtons from './StoreButtons.jsx';
 
 const SEEN_KEY = 'nata-intro-seen';
 
+// Visitors watch this much of the video before they can skip it.
+const SKIP_AFTER = 15;
+// If the video stalls or loads slowly, let them skip after this much real time anyway.
+const SKIP_FALLBACK_MS = 30000;
+
 // Each language's intro video, with a smaller file for phones and narrow windows.
 const VIDEOS = {
   en: { large: '/videos/intro-720.mp4', small: '/videos/intro-480.mp4', poster: '/videos/intro-poster.jpg' },
@@ -46,6 +51,8 @@ export default function IntroVideo() {
   const [choice, setChoice] = useState(null);
   const [muted, setMuted] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [watched, setWatched] = useState(0);
+  const [skipUnlocked, setSkipUnlocked] = useState(false);
   const videoRef = useRef(null);
   const skipRef = useRef(null);
   const firstChoiceRef = useRef(null);
@@ -62,14 +69,14 @@ export default function IntroVideo() {
     // A class on <html> so the header's own body-overflow handling can't undo the lock.
     document.documentElement.classList.add('intro-open');
     const onKey = (e) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape' && (!choice || skipUnlocked)) close();
     };
     window.addEventListener('keydown', onKey);
     return () => {
       document.documentElement.classList.remove('intro-open');
       window.removeEventListener('keydown', onKey);
     };
-  }, [open, close]);
+  }, [open, close, choice, skipUnlocked]);
 
   useEffect(() => {
     if (!open) return;
@@ -80,14 +87,21 @@ export default function IntroVideo() {
   // play muted and leave the sound button to the visitor.
   useEffect(() => {
     const v = videoRef.current;
-    if (!choice || !v) return;
+    if (!choice || !v) return undefined;
     v.muted = false;
     v.play().catch(() => {
       v.muted = true;
       setMuted(true);
-      v.play().catch(() => {});
+      // If the browser won't play it at all, don't leave the visitor stuck behind it.
+      v.play().catch(() => setSkipUnlocked(true));
     });
+    const timer = setTimeout(() => setSkipUnlocked(true), SKIP_FALLBACK_MS);
+    return () => clearTimeout(timer);
   }, [choice]);
+
+  useEffect(() => {
+    if (watched >= SKIP_AFTER) setSkipUnlocked(true);
+  }, [watched]);
 
   if (!open) return null;
 
@@ -169,6 +183,7 @@ export default function IntroVideo() {
             onTimeUpdate={(e) => {
               const v = e.currentTarget;
               if (v.duration) setProgress(v.currentTime / v.duration);
+              setWatched((w) => Math.max(w, v.currentTime));
             }}
             onClick={toggleSound}
           />
@@ -192,8 +207,18 @@ export default function IntroVideo() {
               )}
               <span>{muted ? t('intro.soundOn') : t('intro.soundOff')}</span>
             </button>
-            <button type="button" ref={skipRef} className="intro-btn intro-skip" onClick={close}>
-              <span>{t('intro.skip')}</span>
+            <button
+              type="button"
+              ref={skipRef}
+              className={`intro-btn intro-skip${skipUnlocked ? '' : ' is-waiting'}`}
+              onClick={skipUnlocked ? close : undefined}
+              aria-disabled={!skipUnlocked}
+            >
+              <span aria-live="polite">
+                {skipUnlocked
+                  ? t('intro.skip')
+                  : `${t('intro.skipIn')} ${Math.max(1, Math.ceil(SKIP_AFTER - watched))} s`}
+              </span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polygon points="5 4 15 12 5 20 5 4" />
                 <line x1="19" y1="5" x2="19" y2="19" />

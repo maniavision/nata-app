@@ -1198,6 +1198,7 @@
   "intro": {
     "label": "Video de presentación de Nata",
     "skip": "Saltar video",
+    "skipIn": "Saltar en",
     "soundOn": "Activar sonido",
     "soundOff": "Silenciar"
   },
