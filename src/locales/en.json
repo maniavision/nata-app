@@ -1411,11 +1411,18 @@
       "country": "Country",
       "allCountries": "All countries",
       "search": "Search",
-      "searchPlaceholder": "First or last name"
+      "searchPlaceholder": "First or last name",
+      "phone": "Phone number",
+      "phoneMode": "Match",
+      "phoneStarts": "Starts with",
+      "phoneEnds": "Ends with",
+      "phoneStartsPlaceholder": "e.g. +234 or 1202",
+      "phoneEndsPlaceholder": "e.g. 4567"
     },
     "columns": {
       "firstName": "First name",
       "lastName": "Last name",
+      "phone": "Phone",
       "country": "Country",
       "status": "Verification",
       "createdAt": "Created at"

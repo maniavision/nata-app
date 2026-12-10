@@ -7,6 +7,10 @@ import StaffPage from '../components/StaffPage.jsx';
 const LIMIT = 5000; // the most staff_users returns
 const PAGE_SIZE = 15;
 const STATUSES = ['verified', 'pending', 'unverified', 'rejected'];
+// Phone numbers are stored as digits without the '+'. Searches ignore spaces, dashes, '+' and a leading '00'.
+const phoneDigits = (v) => (v ?? '').replace(/\D/g, '');
+const phoneQueryDigits = (v) => phoneDigits(v).replace(/^00/, '');
+const showPhone = (v) => (phoneDigits(v) ? `+${phoneDigits(v)}` : '');
 const PILL = { verified: 'pill-teal', pending: 'pill-muted', rejected: 'pill-coral', unverified: 'pill-muted' };
 
 // Members (nata.profiles, deleted accounts left out), newest first. Staff only.
@@ -37,6 +41,8 @@ function UsersContent({ demoUsers, reload, onFetching }) {
   const [status, setStatus] = useState('');
   const [country, setCountry] = useState('');
   const [query, setQuery] = useState('');
+  const [phone, setPhone] = useState('');
+  const [phoneMode, setPhoneMode] = useState('start');
 
   const load = useCallback(async () => {
     setError('');
@@ -70,13 +76,19 @@ function UsersContent({ demoUsers, reload, onFetching }) {
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const digits = phoneQueryDigits(phone);
+    const phoneMatches = (u) => {
+      const n = phoneDigits(u.phone);
+      return phoneMode === 'end' ? n.endsWith(digits) : n.startsWith(digits);
+    };
     return (items ?? []).filter(
       (u) =>
         (!status || u.verification_status === status) &&
         (!country || (u.country ?? '') === (country === '??' ? '' : country)) &&
-        (!q || `${u.first_name ?? ''} ${u.last_name ?? ''}`.toLowerCase().includes(q)),
+        (!q || `${u.first_name ?? ''} ${u.last_name ?? ''}`.toLowerCase().includes(q)) &&
+        (!digits || phoneMatches(u)),
     );
-  }, [items, status, country, query]);
+  }, [items, status, country, query, phone, phoneMode]);
 
   const statusLabel = useCallback((s) => (STATUSES.includes(s) ? t(`users.status.${s}`) : s), [t]);
 
@@ -89,6 +101,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
     const text = {
       first_name: (u) => u.first_name,
       last_name: (u) => u.last_name,
+      phone: (u) => phoneDigits(u.phone),
       country: (u) => (u.country ? fmt.country(u.country) : null),
       verification_status: (u) => statusLabel(u.verification_status),
     }[sort.key];
@@ -105,7 +118,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
 
   // 15 rows a page; any change to the filters, search or sort goes back to page 1.
   const [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [status, country, query, sort]);
+  useEffect(() => setPage(1), [status, country, query, phone, phoneMode, sort]);
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const pageRows = sorted.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
@@ -115,6 +128,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
   const COLUMNS = [
     ['first_name', 'firstName'],
     ['last_name', 'lastName'],
+    ['phone', 'phone'],
     ['country', 'country'],
     ['verification_status', 'status'],
     ['created_at', 'createdAt'],
@@ -156,6 +170,23 @@ function UsersContent({ demoUsers, reload, onFetching }) {
             placeholder={t('users.filters.searchPlaceholder')}
           />
         </label>
+        <div className="filter filter-phone" role="group" aria-labelledby="phone-search-label">
+          <span id="phone-search-label">{t('users.filters.phone')}</span>
+          <div className="phone-search">
+            <select value={phoneMode} onChange={(e) => setPhoneMode(e.target.value)} aria-label={t('users.filters.phoneMode')}>
+              <option value="start">{t('users.filters.phoneStarts')}</option>
+              <option value="end">{t('users.filters.phoneEnds')}</option>
+            </select>
+            <input
+              type="search"
+              inputMode="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder={phoneMode === 'end' ? t('users.filters.phoneEndsPlaceholder') : t('users.filters.phoneStartsPlaceholder')}
+              aria-label={t('users.filters.phone')}
+            />
+          </div>
+        </div>
       </div>
 
       {error && (
@@ -196,6 +227,9 @@ function UsersContent({ demoUsers, reload, onFetching }) {
                       <tr key={u.id}>
                         <td>{u.first_name || '–'}</td>
                         <td>{u.last_name || '–'}</td>
+                        <td className="nowrap">
+                          {showPhone(u.phone) ? <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a> : '–'}
+                        </td>
                         <td>{countryName(u.country)}</td>
                         <td>
                           <span className={`pill ${PILL[u.verification_status] ?? 'pill-muted'}`}>

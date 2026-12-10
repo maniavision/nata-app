@@ -1411,11 +1411,18 @@
       "country": "Pays",
       "allCountries": "Tous les pays",
       "search": "Rechercher",
-      "searchPlaceholder": "Prénom ou nom"
+      "searchPlaceholder": "Prénom ou nom",
+      "phone": "Numéro de téléphone",
+      "phoneMode": "Correspondance",
+      "phoneStarts": "Commence par",
+      "phoneEnds": "Se termine par",
+      "phoneStartsPlaceholder": "ex. +33 ou 221",
+      "phoneEndsPlaceholder": "ex. 4567"
     },
     "columns": {
       "firstName": "Prénom",
       "lastName": "Nom",
+      "phone": "Téléphone",
       "country": "Pays",
       "status": "Vérification",
       "createdAt": "Créé le"

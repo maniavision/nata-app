@@ -391,5 +391,6 @@ export function sampleUsers() {
     ]),
   ].map(([first_name, last_name, country, verification_status, d], i) => ({
     id: String(i + 1), first_name, last_name, country, verification_status, created_at: at(d),
+    phone: i === 8 ? null : `${['234', '233', '221', '33', '27', '225', '44', '1', '237', '254'][i % 10]}${String(700000000 + i * 1234567).slice(0, 9)}`,
   }));
 }

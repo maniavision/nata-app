@@ -1411,11 +1411,18 @@
       "country": "País",
       "allCountries": "Todos los países",
       "search": "Buscar",
-      "searchPlaceholder": "Nombre o apellido"
+      "searchPlaceholder": "Nombre o apellido",
+      "phone": "Número de teléfono",
+      "phoneMode": "Coincidencia",
+      "phoneStarts": "Empieza por",
+      "phoneEnds": "Termina en",
+      "phoneStartsPlaceholder": "p. ej. +34 o 234",
+      "phoneEndsPlaceholder": "p. ej. 4567"
     },
     "columns": {
       "firstName": "Nombre",
       "lastName": "Apellido",
+      "phone": "Teléfono",
       "country": "País",
       "status": "Verificación",
       "createdAt": "Creado el"
