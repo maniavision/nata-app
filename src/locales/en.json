@@ -1417,7 +1417,11 @@
       "phoneStarts": "Starts with",
       "phoneEnds": "Ends with",
       "phoneStartsPlaceholder": "e.g. +234 or 1202",
-      "phoneEndsPlaceholder": "e.g. 4567"
+      "phoneEndsPlaceholder": "e.g. 4567",
+      "device": "Device",
+      "allDevices": "All devices",
+      "app": "App",
+      "allApp": "All"
     },
     "columns": {
       "firstName": "First name",
@@ -1425,6 +1429,8 @@
       "phone": "Phone",
       "country": "Country",
       "status": "Verification",
+      "device": "Device",
+      "lastSeen": "App · last seen",
       "createdAt": "Created at"
     },
     "status": {
@@ -1433,6 +1439,18 @@
       "unverified": "Not verified",
       "rejected": "Rejected"
     },
+    "platforms": {
+      "ios": "iOS",
+      "android": "Android",
+      "unknown": "Unknown"
+    },
+    "appStatus": {
+      "active": "Active",
+      "inactive": "Inactive (30+ days)",
+      "uninstalled": "Likely uninstalled",
+      "unknown": "No data yet"
+    },
+    "appVersion": "Version {v}",
     "count": "{n} of {total} users",
     "empty": "No members yet.",
     "noMatch": "No users match these filters.",

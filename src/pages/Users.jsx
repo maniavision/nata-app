@@ -12,6 +12,12 @@ const phoneDigits = (v) => (v ?? '').replace(/\D/g, '');
 const phoneQueryDigits = (v) => phoneDigits(v).replace(/^00/, '');
 const showPhone = (v) => (phoneDigits(v) ? `+${phoneDigits(v)}` : '');
 const PILL = { verified: 'pill-teal', pending: 'pill-muted', rejected: 'pill-coral', unverified: 'pill-muted' };
+const PLATFORMS = ['ios', 'android'];
+// App status (staff_users.app_status): seen in the last 30 days, seen before that, a push refused since (most likely
+// uninstalled), or nothing reported yet.
+const APP_STATUSES = ['active', 'inactive', 'uninstalled', 'unknown'];
+const APP_PILL = { active: 'pill-teal', inactive: 'pill-muted', uninstalled: 'pill-coral', unknown: 'pill-muted' };
+const DATE_KEYS = ['created_at', 'last_seen_at'];
 
 // Members (nata.profiles, deleted accounts left out), newest first. Staff only.
 export default function Users({ demoUsers = null }) {
@@ -43,6 +49,8 @@ function UsersContent({ demoUsers, reload, onFetching }) {
   const [query, setQuery] = useState('');
   const [phone, setPhone] = useState('');
   const [phoneMode, setPhoneMode] = useState('start');
+  const [platform, setPlatform] = useState('');
+  const [appStatus, setAppStatus] = useState('');
 
   const load = useCallback(async () => {
     setError('');
@@ -86,16 +94,20 @@ function UsersContent({ demoUsers, reload, onFetching }) {
         (!status || u.verification_status === status) &&
         (!country || (u.country ?? '') === (country === '??' ? '' : country)) &&
         (!q || `${u.first_name ?? ''} ${u.last_name ?? ''}`.toLowerCase().includes(q)) &&
-        (!digits || phoneMatches(u)),
+        (!digits || phoneMatches(u)) &&
+        (!platform || (u.platform ?? 'unknown') === platform) &&
+        (!appStatus || (u.app_status ?? 'unknown') === appStatus),
     );
-  }, [items, status, country, query, phone, phoneMode]);
+  }, [items, status, country, query, phone, phoneMode, platform, appStatus]);
 
   const statusLabel = useCallback((s) => (STATUSES.includes(s) ? t(`users.status.${s}`) : s), [t]);
+  const platformLabel = useCallback((p) => (PLATFORMS.includes(p) ? t(`users.platforms.${p}`) : ''), [t]);
+  const appStatusLabel = useCallback((s) => t(`users.appStatus.${APP_STATUSES.includes(s) ? s : 'unknown'}`), [t]);
 
   // Newest first until a header is clicked; clicking the sorted column again flips the order.
   const [sort, setSort] = useState({ key: 'created_at', dir: 'desc' });
   const toggleSort = (key) =>
-    setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'created_at' ? 'desc' : 'asc' }));
+    setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: DATE_KEYS.includes(key) ? 'desc' : 'asc' }));
 
   const sorted = useMemo(() => {
     const text = {
@@ -104,21 +116,28 @@ function UsersContent({ demoUsers, reload, onFetching }) {
       phone: (u) => phoneDigits(u.phone),
       country: (u) => (u.country ? fmt.country(u.country) : null),
       verification_status: (u) => statusLabel(u.verification_status),
+      platform: (u) => platformLabel(u.platform),
     }[sort.key];
     const sign = sort.dir === 'asc' ? 1 : -1;
     return [...shown].sort((a, b) => {
-      if (!text) return sign * (new Date(a.created_at) - new Date(b.created_at));
+      if (!text) {
+        const x = a[sort.key];
+        const y = b[sort.key];
+        // Members never seen always go last.
+        if (!x || !y) return !x === !y ? 0 : x ? -1 : 1;
+        return sign * (new Date(x) - new Date(y));
+      }
       const x = text(a);
       const y = text(b);
       // Blank names and countries always go last, whichever way the column is sorted.
       if (!x || !y) return !x === !y ? 0 : x ? -1 : 1;
       return sign * x.localeCompare(y, lang, { sensitivity: 'base' });
     });
-  }, [shown, sort, fmt, statusLabel, lang]);
+  }, [shown, sort, fmt, statusLabel, platformLabel, lang]);
 
   // 15 rows a page; any change to the filters, search or sort goes back to page 1.
   const [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [status, country, query, phone, phoneMode, sort]);
+  useEffect(() => setPage(1), [status, country, query, phone, phoneMode, platform, appStatus, sort]);
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const pageRows = sorted.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
@@ -131,6 +150,8 @@ function UsersContent({ demoUsers, reload, onFetching }) {
     ['phone', 'phone'],
     ['country', 'country'],
     ['verification_status', 'status'],
+    ['platform', 'device'],
+    ['last_seen_at', 'lastSeen'],
     ['created_at', 'createdAt'],
   ];
 
@@ -157,6 +178,29 @@ function UsersContent({ demoUsers, reload, onFetching }) {
             {countries.map((c) => (
               <option key={c.iso || '??'} value={c.iso || '??'}>
                 {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="filter">
+          <span>{t('users.filters.device')}</span>
+          <select value={platform} onChange={(e) => setPlatform(e.target.value)}>
+            <option value="">{t('users.filters.allDevices')}</option>
+            {PLATFORMS.map((p) => (
+              <option key={p} value={p}>
+                {platformLabel(p)}
+              </option>
+            ))}
+            <option value="unknown">{t('users.platforms.unknown')}</option>
+          </select>
+        </label>
+        <label className="filter">
+          <span>{t('users.filters.app')}</span>
+          <select value={appStatus} onChange={(e) => setAppStatus(e.target.value)}>
+            <option value="">{t('users.filters.allApp')}</option>
+            {APP_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {appStatusLabel(s)}
               </option>
             ))}
           </select>
@@ -235,6 +279,18 @@ function UsersContent({ demoUsers, reload, onFetching }) {
                           <span className={`pill ${PILL[u.verification_status] ?? 'pill-muted'}`}>
                             {statusLabel(u.verification_status)}
                           </span>
+                        </td>
+                        <td className="nowrap">
+                          {platformLabel(u.platform) || '–'}
+                          {u.app_version && <span className="cell-sub">{t('users.appVersion').replace('{v}', u.app_version)}</span>}
+                        </td>
+                        <td className="nowrap">
+                          <span className={`pill ${APP_PILL[u.app_status] ?? 'pill-muted'}`}>{appStatusLabel(u.app_status)}</span>
+                          {u.last_seen_at && (
+                            <span className="cell-sub">
+                              <time dateTime={u.last_seen_at}>{fmt.dateTime(u.last_seen_at)}</time>
+                            </span>
+                          )}
                         </td>
                         <td>
                           <time dateTime={u.created_at}>{fmt.dateTime(u.created_at)}</time>

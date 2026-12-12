@@ -1417,7 +1417,11 @@
       "phoneStarts": "Empieza por",
       "phoneEnds": "Termina en",
       "phoneStartsPlaceholder": "p. ej. +34 o 234",
-      "phoneEndsPlaceholder": "p. ej. 4567"
+      "phoneEndsPlaceholder": "p. ej. 4567",
+      "device": "Dispositivo",
+      "allDevices": "Todos los dispositivos",
+      "app": "App",
+      "allApp": "Todos"
     },
     "columns": {
       "firstName": "Nombre",
@@ -1425,6 +1429,8 @@
       "phone": "Teléfono",
       "country": "País",
       "status": "Verificación",
+      "device": "Dispositivo",
+      "lastSeen": "App · última visita",
       "createdAt": "Creado el"
     },
     "status": {
@@ -1433,6 +1439,18 @@
       "unverified": "Sin verificar",
       "rejected": "Rechazado"
     },
+    "platforms": {
+      "ios": "iOS",
+      "android": "Android",
+      "unknown": "Desconocido"
+    },
+    "appStatus": {
+      "active": "Activa",
+      "inactive": "Inactiva (30+ días)",
+      "uninstalled": "Probablemente desinstalada",
+      "unknown": "Sin datos aún"
+    },
+    "appVersion": "Versión {v}",
     "count": "{n} de {total} usuarios",
     "empty": "Aún no hay miembros.",
     "noMatch": "Ningún usuario coincide con estos filtros.",

@@ -392,5 +392,9 @@ export function sampleUsers() {
   ].map(([first_name, last_name, country, verification_status, d], i) => ({
     id: String(i + 1), first_name, last_name, country, verification_status, created_at: at(d),
     phone: i === 8 ? null : `${['234', '233', '221', '33', '27', '225', '44', '1', '237', '254'][i % 10]}${String(700000000 + i * 1234567).slice(0, 9)}`,
+    platform: i % 7 === 6 ? null : i % 2 ? 'android' : 'ios',
+    app_version: i % 7 === 6 ? null : ['1.4.0', '1.3.2', '1.4.0'][i % 3],
+    last_seen_at: i % 7 === 6 ? null : at([0, 1, 3, 12, 45, 90][i % 6]),
+    app_status: i % 7 === 6 ? 'unknown' : i % 11 === 5 ? 'uninstalled' : [0, 1, 3, 12, 45, 90][i % 6] > 30 ? 'inactive' : 'active',
   }));
 }
