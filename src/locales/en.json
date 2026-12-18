@@ -1421,7 +1421,9 @@
       "device": "Device",
       "allDevices": "All devices",
       "app": "App",
-      "allApp": "All"
+      "allApp": "All",
+      "heardAbout": "Heard about",
+      "allSources": "All answers"
     },
     "columns": {
       "firstName": "First name",
@@ -1431,6 +1433,7 @@
       "status": "Verification",
       "device": "Device",
       "lastSeen": "App · last seen",
+      "heardAbout": "Heard about Nata",
       "createdAt": "Created at"
     },
     "status": {
@@ -1451,6 +1454,18 @@
       "unknown": "No data yet"
     },
     "appVersion": "Version {v}",
+    "heardAbout": {
+      "friend": "Friend or family",
+      "whatsapp": "WhatsApp group",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "app_store": "App Store or Google Play",
+      "google": "Google search",
+      "other": "Other",
+      "skipped": "Skipped",
+      "notAsked": "Not asked"
+    },
     "count": "{n} of {total} users",
     "empty": "No members yet.",
     "noMatch": "No users match these filters.",

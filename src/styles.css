@@ -1371,3 +1371,4 @@ html.intro-open, html.intro-open body { overflow: hidden; }
   .work-item-head, .work-item-body { padding-left: 14px; padding-right: 14px; }
 }
 .dash-table .cell-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--muted-foreground, #6b7280); }
+.dash-table td.muted { color: var(--muted-foreground); }

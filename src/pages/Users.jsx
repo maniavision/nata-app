@@ -18,6 +18,10 @@ const PLATFORMS = ['ios', 'android'];
 const APP_STATUSES = ['active', 'inactive', 'uninstalled', 'unknown'];
 const APP_PILL = { active: 'pill-teal', inactive: 'pill-muted', uninstalled: 'pill-coral', unknown: 'pill-muted' };
 const DATE_KEYS = ['created_at', 'last_seen_at'];
+// How the member heard about Nata (asked once after sign-up; skippable).
+const SOURCES = ['friend', 'whatsapp', 'facebook', 'instagram', 'tiktok', 'app_store', 'google', 'other'];
+// 'skipped': asked but no answer; 'notAsked': signed up before the question existed.
+const sourceOf = (u) => u.heard_about ?? (u.heard_about_at ? 'skipped' : 'notAsked');
 
 // Members (nata.profiles, deleted accounts left out), newest first. Staff only.
 export default function Users({ demoUsers = null }) {
@@ -51,6 +55,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
   const [phoneMode, setPhoneMode] = useState('start');
   const [platform, setPlatform] = useState('');
   const [appStatus, setAppStatus] = useState('');
+  const [source, setSource] = useState('');
 
   const load = useCallback(async () => {
     setError('');
@@ -96,12 +101,14 @@ function UsersContent({ demoUsers, reload, onFetching }) {
         (!q || `${u.first_name ?? ''} ${u.last_name ?? ''}`.toLowerCase().includes(q)) &&
         (!digits || phoneMatches(u)) &&
         (!platform || (u.platform ?? 'unknown') === platform) &&
-        (!appStatus || (u.app_status ?? 'unknown') === appStatus),
+        (!appStatus || (u.app_status ?? 'unknown') === appStatus) &&
+        (!source || sourceOf(u) === source),
     );
-  }, [items, status, country, query, phone, phoneMode, platform, appStatus]);
+  }, [items, status, country, query, phone, phoneMode, platform, appStatus, source]);
 
   const statusLabel = useCallback((s) => (STATUSES.includes(s) ? t(`users.status.${s}`) : s), [t]);
   const platformLabel = useCallback((p) => (PLATFORMS.includes(p) ? t(`users.platforms.${p}`) : ''), [t]);
+  const sourceLabel = useCallback((s) => t(`users.heardAbout.${s}`), [t]);
   const appStatusLabel = useCallback((s) => t(`users.appStatus.${APP_STATUSES.includes(s) ? s : 'unknown'}`), [t]);
 
   // Newest first until a header is clicked; clicking the sorted column again flips the order.
@@ -117,6 +124,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
       country: (u) => (u.country ? fmt.country(u.country) : null),
       verification_status: (u) => statusLabel(u.verification_status),
       platform: (u) => platformLabel(u.platform),
+      heard_about: (u) => (u.heard_about ? sourceLabel(u.heard_about) : null),
     }[sort.key];
     const sign = sort.dir === 'asc' ? 1 : -1;
     return [...shown].sort((a, b) => {
@@ -133,11 +141,11 @@ function UsersContent({ demoUsers, reload, onFetching }) {
       if (!x || !y) return !x === !y ? 0 : x ? -1 : 1;
       return sign * x.localeCompare(y, lang, { sensitivity: 'base' });
     });
-  }, [shown, sort, fmt, statusLabel, platformLabel, lang]);
+  }, [shown, sort, fmt, statusLabel, platformLabel, sourceLabel, lang]);
 
   // 15 rows a page; any change to the filters, search or sort goes back to page 1.
   const [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [status, country, query, phone, phoneMode, platform, appStatus, sort]);
+  useEffect(() => setPage(1), [status, country, query, phone, phoneMode, platform, appStatus, source, sort]);
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const pageRows = sorted.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
@@ -152,6 +160,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
     ['verification_status', 'status'],
     ['platform', 'device'],
     ['last_seen_at', 'lastSeen'],
+    ['heard_about', 'heardAbout'],
     ['created_at', 'createdAt'],
   ];
 
@@ -201,6 +210,17 @@ function UsersContent({ demoUsers, reload, onFetching }) {
             {APP_STATUSES.map((s) => (
               <option key={s} value={s}>
                 {appStatusLabel(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="filter">
+          <span>{t('users.filters.heardAbout')}</span>
+          <select value={source} onChange={(e) => setSource(e.target.value)}>
+            <option value="">{t('users.filters.allSources')}</option>
+            {[...SOURCES, 'skipped', 'notAsked'].map((s) => (
+              <option key={s} value={s}>
+                {sourceLabel(s)}
               </option>
             ))}
           </select>
@@ -291,6 +311,10 @@ function UsersContent({ demoUsers, reload, onFetching }) {
                               <time dateTime={u.last_seen_at}>{fmt.dateTime(u.last_seen_at)}</time>
                             </span>
                           )}
+                        </td>
+                        <td className={u.heard_about ? undefined : 'muted'}>
+                          {sourceLabel(sourceOf(u))}
+                          {u.heard_about_other && <span className="cell-sub">“{u.heard_about_other}”</span>}
                         </td>
                         <td>
                           <time dateTime={u.created_at}>{fmt.dateTime(u.created_at)}</time>

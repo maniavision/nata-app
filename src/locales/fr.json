@@ -1421,7 +1421,9 @@
       "device": "Appareil",
       "allDevices": "Tous les appareils",
       "app": "App",
-      "allApp": "Tous"
+      "allApp": "Tous",
+      "heardAbout": "A connu Nata par",
+      "allSources": "Toutes les réponses"
     },
     "columns": {
       "firstName": "Prénom",
@@ -1431,6 +1433,7 @@
       "status": "Vérification",
       "device": "Appareil",
       "lastSeen": "App · dernière visite",
+      "heardAbout": "A connu Nata par",
       "createdAt": "Créé le"
     },
     "status": {
@@ -1451,6 +1454,18 @@
       "unknown": "Pas encore de données"
     },
     "appVersion": "Version {v}",
+    "heardAbout": {
+      "friend": "Ami ou famille",
+      "whatsapp": "Groupe WhatsApp",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "app_store": "App Store ou Google Play",
+      "google": "Recherche Google",
+      "other": "Autre",
+      "skipped": "Passé",
+      "notAsked": "Pas demandé"
+    },
     "count": "{n} sur {total} utilisateurs",
     "empty": "Aucun membre pour l'instant.",
     "noMatch": "Aucun utilisateur ne correspond à ces filtres.",

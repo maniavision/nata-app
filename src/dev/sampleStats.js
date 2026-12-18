@@ -395,6 +395,9 @@ export function sampleUsers() {
     platform: i % 7 === 6 ? null : i % 2 ? 'android' : 'ios',
     app_version: i % 7 === 6 ? null : ['1.4.0', '1.3.2', '1.4.0'][i % 3],
     last_seen_at: i % 7 === 6 ? null : at([0, 1, 3, 12, 45, 90][i % 6]),
+    heard_about: i % 5 === 4 ? null : ['friend', 'whatsapp', 'facebook', 'instagram', 'tiktok', 'app_store', 'google', 'other'][i % 8],
+    heard_about_other: i % 5 !== 4 && i % 8 === 7 ? 'Church group in Lagos' : null,
+    heard_about_at: i % 10 === 9 ? null : at(1),
     app_status: i % 7 === 6 ? 'unknown' : i % 11 === 5 ? 'uninstalled' : [0, 1, 3, 12, 45, 90][i % 6] > 30 ? 'inactive' : 'active',
   }));
 }

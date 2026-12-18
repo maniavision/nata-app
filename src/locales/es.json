@@ -1421,7 +1421,9 @@
       "device": "Dispositivo",
       "allDevices": "Todos los dispositivos",
       "app": "App",
-      "allApp": "Todos"
+      "allApp": "Todos",
+      "heardAbout": "Conoció Nata por",
+      "allSources": "Todas las respuestas"
     },
     "columns": {
       "firstName": "Nombre",
@@ -1431,6 +1433,7 @@
       "status": "Verificación",
       "device": "Dispositivo",
       "lastSeen": "App · última visita",
+      "heardAbout": "Conoció Nata por",
       "createdAt": "Creado el"
     },
     "status": {
@@ -1451,6 +1454,18 @@
       "unknown": "Sin datos aún"
     },
     "appVersion": "Versión {v}",
+    "heardAbout": {
+      "friend": "Amigo o familia",
+      "whatsapp": "Grupo de WhatsApp",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "app_store": "App Store o Google Play",
+      "google": "Búsqueda en Google",
+      "other": "Otro",
+      "skipped": "Omitido",
+      "notAsked": "No preguntado"
+    },
     "count": "{n} de {total} usuarios",
     "empty": "Aún no hay miembros.",
     "noMatch": "Ningún usuario coincide con estos filtros.",
