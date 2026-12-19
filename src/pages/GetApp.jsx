@@ -32,6 +32,12 @@ export default function GetApp() {
           googlePlay: { small: t('home.cta.googlePlay.small'), big: t('home.cta.googlePlay.big') },
         }}
       />
+      {!store && (
+        <figure className="cta-qr get-app-qr">
+          <img src="/images/nata-app-qr.svg" alt={t('home.cta.qrAlt')} width="200" height="200" />
+          <figcaption>{t('home.cta.qrCaption')}</figcaption>
+        </figure>
+      )}
     </main>
   );
 }

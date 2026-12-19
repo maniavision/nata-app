@@ -381,7 +381,9 @@
       "googlePlay": {
         "small": "Get it on",
         "big": "Google Play"
-      }
+      },
+      "qrCaption": "Scan with your phone to get the app",
+      "qrAlt": "QR code to download the Nata app"
     }
   },
   "footer": {

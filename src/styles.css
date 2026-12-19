@@ -607,7 +607,7 @@ h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.01em
   max-width: 1240px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) auto;
   align-items: center;
   gap: 32px;
   background: var(--card);
@@ -628,6 +628,13 @@ h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.01em
 .cta-text h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; color: var(--primary); }
 .cta-text p { color: var(--muted-foreground); font-size: 18px; margin: 12px 0 28px; }
 .cta-logo { mix-blend-mode: multiply; }
+/* Download QR code: for visitors on a computer; hidden on phones, which can't scan their own screen. */
+.cta-qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.cta-qr img { width: 160px; height: 160px; padding: 10px; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+.cta-qr figcaption { max-width: 170px; font-size: 13px; line-height: 1.35; color: var(--muted-foreground); }
+.get-app-qr { margin-top: 36px; }
+.get-app-qr img { width: 200px; height: 200px; }
+.get-app-qr figcaption { max-width: 240px; }
 .store-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .store-btn {
   display: inline-flex;
@@ -648,6 +655,7 @@ h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.01em
   .cta-section { padding: 64px 16px; }
   .cta-card { grid-template-columns: 1fr; padding: 32px 24px; }
   .cta-logo { max-width: 320px; margin: 0 auto; }
+  .cta-qr { display: none; }
 }
 
 /* ---------- Footer ---------- */

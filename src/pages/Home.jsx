@@ -361,6 +361,10 @@ export default function Home() {
             />
           </div>
           <img className="cta-logo" src="/images/nata-logo-full.jpg" alt="Nata" />
+          <figure className="cta-qr">
+            <img src="/images/nata-app-qr.svg" alt={t('home.cta.qrAlt')} width="160" height="160" />
+            <figcaption>{t('home.cta.qrCaption')}</figcaption>
+          </figure>
         </Reveal>
       </section>
 

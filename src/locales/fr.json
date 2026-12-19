@@ -381,7 +381,9 @@
       "googlePlay": {
         "small": "Disponible sur",
         "big": "Google Play"
-      }
+      },
+      "qrCaption": "Scannez avec votre téléphone pour obtenir l’app",
+      "qrAlt": "Code QR pour télécharger l’app Nata"
     }
   },
   "footer": {
