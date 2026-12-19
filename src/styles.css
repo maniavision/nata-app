@@ -1372,3 +1372,7 @@ html.intro-open, html.intro-open body { overflow: hidden; }
 }
 .dash-table .cell-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--muted-foreground, #6b7280); }
 .dash-table td.muted { color: var(--muted-foreground); }
+.get-app { max-width: 560px; margin: 0 auto; padding: 140px 24px 96px; text-align: center; }
+.get-app h1 { margin-bottom: 12px; }
+.get-app p { color: var(--muted-foreground); margin-bottom: 28px; }
+.get-app .get-app-stores { justify-content: center; }

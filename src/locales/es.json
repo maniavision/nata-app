@@ -1402,6 +1402,11 @@
       "unlocked": "Entrega desbloqueada."
     }
   },
+  "getApp": {
+    "title": "Descarga la app de Nata",
+    "subtitle": "Descarga Nata para iPhone o Android.",
+    "redirecting": "Abriendo tu tienda de aplicaciones…"
+  },
   "users": {
     "title": "Usuarios",
     "subtitle": "Todos los miembros con cuenta, los más recientes primero. Las cuentas eliminadas no aparecen.",

@@ -1402,6 +1402,11 @@
       "unlocked": "Delivery unlocked."
     }
   },
+  "getApp": {
+    "title": "Get the Nata app",
+    "subtitle": "Download Nata for iPhone or Android.",
+    "redirecting": "Opening your app store…"
+  },
   "users": {
     "title": "Users",
     "subtitle": "Every member with an account, newest first. Deleted accounts are left out.",

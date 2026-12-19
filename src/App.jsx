@@ -14,6 +14,7 @@ import Feedback from './pages/Feedback.jsx';
 import RouteAlerts from './pages/RouteAlerts.jsx';
 import PriceEstimate from './pages/PriceEstimate.jsx';
 import Work from './pages/Work.jsx';
+import GetApp from './pages/GetApp.jsx';
 import Users from './pages/Users.jsx';
 import { KeyMetricsPage, MarketplacePage, MoneyPage, TrustGrowthPage } from './pages/StaffMetrics.jsx';
 import { sampleFeedback, sampleMetricsDemo, sampleRoutes, sampleStats, sampleUsers } from './dev/sampleStats.js';
@@ -60,6 +61,7 @@ export default function App() {
         <Route path="/routes" element={<RouteAlerts />} />
         <Route path="/estimate" element={<PriceEstimate />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/app" element={<GetApp />} />
         {import.meta.env.DEV && (
           <>
             <Route path="/dashboard/preview" element={<Dashboard demoStats={sampleStats} demoMetrics={sampleMetricsDemo.metrics} />} />
