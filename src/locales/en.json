@@ -396,6 +396,7 @@
     "termsConditions": "Terms & Conditions",
     "support": "Support",
     "legal": "Help & legal",
+    "conditions": "Chat conditions",
     "copyrightLink": "Copyright",
     "deleteAccount": "Delete account"
   },
@@ -1408,6 +1409,72 @@
     "title": "Get the Nata app",
     "subtitle": "Download Nata for iPhone or Android.",
     "redirecting": "Opening your app store…"
+  },
+  "conditions": {
+    "title": "Conditions of connection",
+    "intro": "Every sender and traveler must accept these conditions in the Nata app before they can message each other. They protect both members.",
+    "sections": [
+      {
+        "title": "1. Nata's role",
+        "before": [
+          "Nata is a platform that connects senders and travelers. Nata is not a carrier, a freight forwarder or a customs broker. Nata never physically handles, checks or transports parcels. The transport is agreed directly between the sender and the traveler, who alone are responsible for it.",
+          "Nata provides tools to make the exchange safer: identity checks, messaging, payment through licensed providers, reviews and reporting. However, Nata does not guarantee how members behave."
+        ],
+        "items": [],
+        "after": ""
+      },
+      {
+        "title": "2. The sender's commitments",
+        "before": [
+          "The sender agrees to:"
+        ],
+        "items": [
+          "describe the parcel's contents accurately and completely (type, value, photos);",
+          "only send items allowed in the countries of departure, transit and arrival, and by the airline;",
+          "never hand over drugs, weapons or ammunition, explosives or flammable products, undeclared cash or valuables, counterfeit goods, medicines without a prescription, animals, or any prohibited or restricted item;",
+          "hand over the parcel open, or let the traveler open and inspect it at hand-off;",
+          "pay any duties and taxes and provide the documents requested."
+        ],
+        "after": "The sender alone is responsible for the parcel's contents. They answer for any consequence of a false or incomplete description, including towards the traveler."
+      },
+      {
+        "title": "3. The traveler's commitments",
+        "before": [
+          "The traveler agrees to:"
+        ],
+        "items": [
+          "inspect the parcel's contents at hand-off;",
+          "refuse any parcel they could not check, whose contents don't match the description, or that looks suspicious;",
+          "never accept a sealed or wrapped parcel without checking its contents;",
+          "follow the airline's and customs rules, and declare goods when the law requires it;",
+          "take care of the parcel and deliver it to the agreed recipient."
+        ],
+        "after": "The traveler may refuse a parcel at any time before departure, without having to give a reason."
+      },
+      {
+        "title": "4. Limitation of liability",
+        "before": [
+          "To the extent permitted by applicable law, Nata is not liable for:"
+        ],
+        "items": [
+          "loss, theft, damage or delay;",
+          "customs seizures, holds or fines;",
+          "any dispute between members about the transport."
+        ],
+        "after": "Each member freely chooses who they deal with. This clause does not exclude Nata's liability for its own gross negligence or wilful misconduct, nor the rights the law gives consumers."
+      },
+      {
+        "title": "5. Reporting and sanctions",
+        "before": [
+          "Any suspicious behaviour or parcel can be reported in the app. Nata may suspend or delete the account of a member who does not follow these conditions. Nata cooperates with the competent authorities when the law requires it."
+        ],
+        "items": [],
+        "after": ""
+      }
+    ],
+    "acceptTitle": "What members accept",
+    "acceptIntro": "In each new conversation, both members tick this statement before they can read or write messages:",
+    "acceptText": "I have read and accept the conditions of connection. I will not send or carry any prohibited item."
   },
   "users": {
     "title": "Users",

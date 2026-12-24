@@ -396,6 +396,7 @@
     "termsConditions": "Términos y condiciones",
     "support": "Soporte",
     "legal": "Ayuda y legal",
+    "conditions": "Condiciones de contacto",
     "copyrightLink": "Derechos de autor",
     "deleteAccount": "Eliminar cuenta"
   },
@@ -1408,6 +1409,72 @@
     "title": "Descarga la app de Nata",
     "subtitle": "Descarga Nata para iPhone o Android.",
     "redirecting": "Abriendo tu tienda de aplicaciones…"
+  },
+  "conditions": {
+    "title": "Condiciones de puesta en contacto",
+    "intro": "Cada remitente y cada viajero debe aceptar estas condiciones en la app de Nata antes de poder enviarse mensajes. Protegen a ambos miembros.",
+    "sections": [
+      {
+        "title": "1. El papel de Nata",
+        "before": [
+          "Nata es una plataforma que pone en contacto a remitentes y viajeros. Nata no es un transportista, ni un transitario, ni un agente de aduanas. Nata nunca recibe físicamente, revisa ni transporta los paquetes. El transporte se acuerda directamente entre el remitente y el viajero, que son los únicos responsables.",
+          "Nata ofrece herramientas para que el intercambio sea más seguro: verificación de identidad, mensajería, pago a través de proveedores autorizados, reseñas y denuncias. Sin embargo, Nata no garantiza el comportamiento de los miembros."
+        ],
+        "items": [],
+        "after": ""
+      },
+      {
+        "title": "2. Compromisos del remitente",
+        "before": [
+          "El remitente se compromete a:"
+        ],
+        "items": [
+          "describir el contenido del paquete de forma exacta y completa (tipo, valor, fotos);",
+          "enviar solo artículos permitidos en los países de salida, tránsito y llegada, y por la aerolínea;",
+          "no entregar nunca drogas, armas o munición, explosivos o productos inflamables, dinero en efectivo u objetos de valor no declarados, falsificaciones, medicamentos sin receta, animales ni ningún artículo prohibido o restringido;",
+          "entregar el paquete abierto, o aceptar que el viajero lo abra y lo revise en la entrega;",
+          "pagar los aranceles e impuestos que correspondan y aportar los documentos solicitados."
+        ],
+        "after": "El remitente es el único responsable del contenido del paquete. Responde de cualquier consecuencia de una descripción falsa o incompleta, también ante el viajero."
+      },
+      {
+        "title": "3. Compromisos del viajero",
+        "before": [
+          "El viajero se compromete a:"
+        ],
+        "items": [
+          "revisar el contenido del paquete en el momento de la entrega;",
+          "rechazar cualquier paquete que no haya podido revisar, cuyo contenido no coincida con la descripción o que le parezca sospechoso;",
+          "no aceptar nunca un paquete cerrado o envuelto sin haber revisado su contenido;",
+          "respetar las normas de la aerolínea y de aduanas, y declarar los bienes cuando la ley lo exija;",
+          "cuidar el paquete y entregarlo al destinatario acordado."
+        ],
+        "after": "El viajero puede rechazar un paquete en cualquier momento antes de la salida, sin tener que dar explicaciones."
+      },
+      {
+        "title": "4. Limitación de responsabilidad",
+        "before": [
+          "En la medida en que lo permita la ley aplicable, Nata no es responsable de:"
+        ],
+        "items": [
+          "pérdidas, robos, daños o retrasos;",
+          "incautaciones, retenciones o multas de aduanas;",
+          "cualquier disputa entre miembros relacionada con el transporte."
+        ],
+        "after": "Cada miembro elige libremente con quién trata. Esta cláusula no excluye la responsabilidad de Nata en caso de negligencia grave o dolo por su parte, ni los derechos que la ley otorga a los consumidores."
+      },
+      {
+        "title": "5. Denuncias y sanciones",
+        "before": [
+          "Cualquier comportamiento o paquete sospechoso se puede denunciar en la app. Nata puede suspender o eliminar la cuenta de un miembro que no respete estas condiciones. Nata colabora con las autoridades competentes cuando la ley lo exige."
+        ],
+        "items": [],
+        "after": ""
+      }
+    ],
+    "acceptTitle": "Lo que aceptan los miembros",
+    "acceptIntro": "En cada conversación nueva, ambos miembros marcan esta declaración antes de poder leer o escribir mensajes:",
+    "acceptText": "He leído y acepto las condiciones de puesta en contacto. No enviaré ni transportaré ningún artículo prohibido."
   },
   "users": {
     "title": "Usuarios",

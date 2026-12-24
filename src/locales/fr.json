@@ -396,6 +396,7 @@
     "termsConditions": "Conditions générales",
     "support": "Assistance",
     "legal": "Aide et mentions",
+    "conditions": "Conditions de mise en relation",
     "copyrightLink": "Droits d'auteur",
     "deleteAccount": "Supprimer le compte"
   },
@@ -1408,6 +1409,72 @@
     "title": "Téléchargez l’app Nata",
     "subtitle": "Téléchargez Nata pour iPhone ou Android.",
     "redirecting": "Ouverture de votre magasin d’applications…"
+  },
+  "conditions": {
+    "title": "Conditions de mise en relation",
+    "intro": "Chaque expéditeur et chaque voyageur doit accepter ces conditions dans l’app Nata avant de pouvoir échanger des messages. Elles protègent les deux membres.",
+    "sections": [
+      {
+        "title": "1. Le rôle de Nata",
+        "before": [
+          "Nata est une plateforme qui met en relation des expéditeurs et des voyageurs. Nata n'est ni un transporteur, ni un commissionnaire de transport, ni un transitaire, ni un déclarant en douane. Nata ne prend jamais physiquement en charge les colis, ne les contrôle pas et ne les achemine pas. Le transport est convenu directement entre l'expéditeur et le voyageur, qui en sont seuls responsables.",
+          "Nata fournit des outils pour sécuriser l'échange : vérification d'identité, messagerie, paiement par des prestataires agréés, avis et signalement. Nata ne garantit cependant pas le comportement des membres."
+        ],
+        "items": [],
+        "after": ""
+      },
+      {
+        "title": "2. Engagements de l'expéditeur",
+        "before": [
+          "L'expéditeur s'engage à :"
+        ],
+        "items": [
+          "décrire le contenu du colis de façon exacte et complète (nature, valeur, photos) ;",
+          "n'envoyer que des objets autorisés dans les pays de départ, de transit et d'arrivée, et par la compagnie aérienne ;",
+          "ne jamais confier de stupéfiants, d'armes ou de munitions, d'explosifs ou de produits inflammables, d'argent liquide ou d'objets de valeur non déclarés, de contrefaçons, de médicaments sans ordonnance, d'animaux, ni aucun objet interdit ou réglementé ;",
+          "remettre le colis ouvert, ou accepter que le voyageur l'ouvre et l'inspecte au moment de la remise ;",
+          "payer les droits et taxes éventuels et fournir les justificatifs demandés."
+        ],
+        "after": "L'expéditeur est seul responsable du contenu du colis. Il répond de toute conséquence d'une description fausse ou incomplète, y compris envers le voyageur."
+      },
+      {
+        "title": "3. Engagements du voyageur",
+        "before": [
+          "Le voyageur s'engage à :"
+        ],
+        "items": [
+          "inspecter le contenu du colis au moment de la remise ;",
+          "refuser tout colis qu'il n'a pas pu vérifier, dont le contenu ne correspond pas à la description ou qui lui paraît suspect ;",
+          "ne jamais accepter un colis scellé ou emballé sans en avoir contrôlé le contenu ;",
+          "respecter les règles de la compagnie aérienne et des douanes, et déclarer les biens lorsque la loi l'exige ;",
+          "prendre soin du colis et le remettre au destinataire convenu."
+        ],
+        "after": "Le voyageur peut refuser un colis à tout moment avant le départ, sans avoir à se justifier."
+      },
+      {
+        "title": "4. Limitation de responsabilité",
+        "before": [
+          "Dans les limites permises par la loi applicable, Nata n'est pas responsable :"
+        ],
+        "items": [
+          "des pertes, vols, dommages ou retards ;",
+          "des saisies, retenues ou amendes douanières ;",
+          "de tout litige entre membres lié au transport."
+        ],
+        "after": "Chaque membre choisit librement la personne avec qui il traite. Cette clause n'exclut ni la responsabilité de Nata en cas de faute lourde ou intentionnelle de sa part, ni les droits que la loi accorde aux consommateurs."
+      },
+      {
+        "title": "5. Signalement et sanctions",
+        "before": [
+          "Tout comportement ou colis suspect peut être signalé dans l'application. Nata peut suspendre ou supprimer le compte d'un membre qui ne respecte pas ces conditions. Nata coopère avec les autorités compétentes lorsque la loi l'exige."
+        ],
+        "items": [],
+        "after": ""
+      }
+    ],
+    "acceptTitle": "Ce que les membres acceptent",
+    "acceptIntro": "Dans chaque nouvelle conversation, les deux membres cochent cette déclaration avant de pouvoir lire ou écrire des messages :",
+    "acceptText": "J'ai lu et j'accepte les conditions de mise en relation. Je m'engage à n'envoyer ni transporter aucun objet interdit."
   },
   "users": {
     "title": "Utilisateurs",

@@ -41,6 +41,8 @@ export default function Support() {
           <p className="legal-links">
             <Link to="/privacy-policy">{t('footer.privacyPolicy')}</Link>
             <span aria-hidden="true">·</span>
+            <Link to="/conditions">{t('footer.conditions')}</Link>
+            <span aria-hidden="true">·</span>
             <Link to="/copyright">{t('footer.copyrightLink')}</Link>
             <span aria-hidden="true">·</span>
             <Link to="/delete-account">{t('footer.deleteAccount')}</Link>

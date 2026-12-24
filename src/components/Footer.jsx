@@ -66,6 +66,10 @@ export default function Footer() {
               {t('footer.privacyPolicy')}
             </Link>
             <span className="sep">|</span>
+            <Link to="/conditions" className="footer-legal-link">
+              {t('footer.conditions')}
+            </Link>
+            <span className="sep">|</span>
             <Link to="/copyright" className="footer-legal-link">
               {t('footer.copyrightLink')}
             </Link>
