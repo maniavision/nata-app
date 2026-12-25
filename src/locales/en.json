@@ -8,7 +8,8 @@
       "why": "Why Nata",
       "payments": "Payments",
       "safety": "Safety",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "conditions": "Important to know"
     },
     "cta": "Get the app",
     "language": "Language",
@@ -19,6 +20,25 @@
     "work": "Work"
   },
   "home": {
+    "conditions": {
+      "title": "Read this before you message anyone",
+      "text": "Every sender and traveler must accept the conditions of connection before they can chat. Here are the main points:",
+      "button": "Read all the conditions",
+      "points": {
+        "sender": {
+          "title": "If you send",
+          "text": "Describe the parcel exactly. Never send a prohibited item, and let the traveler open and check it."
+        },
+        "traveler": {
+          "title": "If you travel",
+          "text": "Check what's inside before you accept. Refuse any sealed, suspicious or different parcel."
+        },
+        "nata": {
+          "title": "Nata's role",
+          "text": "Nata connects members. It never handles, checks or carries parcels."
+        }
+      }
+    },
     "hero": {
       "badge": "Peer-to-peer delivery",
       "title": {
@@ -396,7 +416,7 @@
     "termsConditions": "Terms & Conditions",
     "support": "Support",
     "legal": "Help & legal",
-    "conditions": "Chat conditions",
+    "conditions": "Conditions of connection",
     "copyrightLink": "Copyright",
     "deleteAccount": "Delete account"
   },
@@ -1411,6 +1431,7 @@
     "redirecting": "Opening your app store…"
   },
   "conditions": {
+    "important": "Important to know",
     "title": "Conditions of connection",
     "intro": "Every sender and traveler must accept these conditions in the Nata app before they can message each other. They protect both members.",
     "sections": [

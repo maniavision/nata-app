@@ -8,7 +8,8 @@
       "why": "Pourquoi Nata",
       "payments": "Paiements",
       "safety": "Sécurité",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "conditions": "À savoir"
     },
     "cta": "Télécharger l'app",
     "language": "Langue",
@@ -19,6 +20,25 @@
     "work": "Travail"
   },
   "home": {
+    "conditions": {
+      "title": "À lire avant d’écrire à un membre",
+      "text": "Chaque expéditeur et chaque voyageur doit accepter les conditions de mise en relation avant de pouvoir discuter. Voici l’essentiel :",
+      "button": "Lire toutes les conditions",
+      "points": {
+        "sender": {
+          "title": "Vous envoyez",
+          "text": "Décrivez le colis avec exactitude. N’envoyez jamais d’objet interdit et laissez le voyageur l’ouvrir et le vérifier."
+        },
+        "traveler": {
+          "title": "Vous voyagez",
+          "text": "Vérifiez le contenu avant d’accepter. Refusez tout colis scellé, suspect ou différent de la description."
+        },
+        "nata": {
+          "title": "Le rôle de Nata",
+          "text": "Nata met les membres en relation. Elle ne prend jamais en charge, ne contrôle pas et ne transporte pas les colis."
+        }
+      }
+    },
     "hero": {
       "badge": "Livraison entre particuliers",
       "title": {
@@ -1411,6 +1431,7 @@
     "redirecting": "Ouverture de votre magasin d’applications…"
   },
   "conditions": {
+    "important": "Important à savoir",
     "title": "Conditions de mise en relation",
     "intro": "Chaque expéditeur et chaque voyageur doit accepter ces conditions dans l’app Nata avant de pouvoir échanger des messages. Elles protègent les deux membres.",
     "sections": [

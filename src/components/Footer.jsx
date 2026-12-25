@@ -66,7 +66,8 @@ export default function Footer() {
               {t('footer.privacyPolicy')}
             </Link>
             <span className="sep">|</span>
-            <Link to="/conditions" className="footer-legal-link">
+            <Link to="/conditions" className="footer-legal-link footer-important">
+              <Icon name="alert" size={15} />
               {t('footer.conditions')}
             </Link>
             <span className="sep">|</span>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n.jsx';
+import Icon from './Icons.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { useAuth } from '../auth.jsx';
 
@@ -56,6 +57,10 @@ export default function Header() {
                   {t(`header.nav.${id}`)}
                 </a>
               ))}
+              <Link to="/conditions" onClick={close} className="nav-conditions" aria-label={`${t('conditions.important')}: ${t('conditions.title')}`}>
+                <Icon name="alert" size={16} />
+                {t('header.nav.conditions')}
+              </Link>
             </div>
             <div className="nav-actions">
               <LanguageSwitcher />

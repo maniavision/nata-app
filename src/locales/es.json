@@ -8,7 +8,8 @@
       "why": "Por qué Nata",
       "payments": "Pagos",
       "safety": "Seguridad",
-      "faq": "Preguntas"
+      "faq": "Preguntas",
+      "conditions": "Importante saber"
     },
     "cta": "Descargar la app",
     "language": "Idioma",
@@ -19,6 +20,25 @@
     "work": "Trabajo"
   },
   "home": {
+    "conditions": {
+      "title": "Lee esto antes de escribir a alguien",
+      "text": "Cada remitente y cada viajero debe aceptar las condiciones de puesta en contacto antes de poder chatear. Esto es lo principal:",
+      "button": "Leer todas las condiciones",
+      "points": {
+        "sender": {
+          "title": "Si envías",
+          "text": "Describe el paquete con exactitud. No envíes nunca un artículo prohibido y deja que el viajero lo abra y lo revise."
+        },
+        "traveler": {
+          "title": "Si viajas",
+          "text": "Revisa el contenido antes de aceptar. Rechaza todo paquete cerrado, sospechoso o distinto de la descripción."
+        },
+        "nata": {
+          "title": "El papel de Nata",
+          "text": "Nata pone en contacto a los miembros. Nunca recibe, revisa ni transporta los paquetes."
+        }
+      }
+    },
     "hero": {
       "badge": "Envíos entre particulares",
       "title": {
@@ -396,7 +416,7 @@
     "termsConditions": "Términos y condiciones",
     "support": "Soporte",
     "legal": "Ayuda y legal",
-    "conditions": "Condiciones de contacto",
+    "conditions": "Condiciones de puesta en contacto",
     "copyrightLink": "Derechos de autor",
     "deleteAccount": "Eliminar cuenta"
   },
@@ -1411,6 +1431,7 @@
     "redirecting": "Abriendo tu tienda de aplicaciones…"
   },
   "conditions": {
+    "important": "Importante saber",
     "title": "Condiciones de puesta en contacto",
     "intro": "Cada remitente y cada viajero debe aceptar estas condiciones en la app de Nata antes de poder enviarse mensajes. Protegen a ambos miembros.",
     "sections": [

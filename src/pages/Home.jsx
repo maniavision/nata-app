@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n.jsx';
 import Icon from '../components/Icons.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -24,6 +25,13 @@ const floatingIcons = [
 const roles = [
   { key: 'sender', icon: 'send' },
   { key: 'traveler', icon: 'plane' },
+];
+
+// The conditions' key points on the home page, one per side.
+const conditionPoints = [
+  { key: 'sender', icon: 'send' },
+  { key: 'traveler', icon: 'suitcase' },
+  { key: 'nata', icon: 'shield' },
 ];
 
 const whyFeatures = [
@@ -194,6 +202,37 @@ export default function Home() {
               <div className="stat-label">{t(`home.hero.stats.${key}.label`)}</div>
             </div>
           ))}
+        </Reveal>
+      </section>
+
+      {/* Conditions of connection */}
+      <section id="conditions" className="conditions-section" aria-labelledby="conditions-heading">
+        <Reveal className="conditions-card">
+          <div className="conditions-head">
+            <span className="important-tag">
+              <Icon name="alert" size={16} />
+              {t('conditions.important')}
+            </span>
+            <h2 id="conditions-heading">{t('home.conditions.title')}</h2>
+            <p>{t('home.conditions.text')}</p>
+          </div>
+          <ul className="conditions-points">
+            {conditionPoints.map((p) => (
+              <li key={p.key}>
+                <span className="conditions-icon">
+                  <Icon name={p.icon} size={22} />
+                </span>
+                <div>
+                  <h3>{t(`home.conditions.points.${p.key}.title`)}</h3>
+                  <p>{t(`home.conditions.points.${p.key}.text`)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Link to="/conditions" className="btn-primary">
+            {t('home.conditions.button')}
+            <Icon name="arrow" size={18} />
+          </Link>
         </Reveal>
       </section>
 

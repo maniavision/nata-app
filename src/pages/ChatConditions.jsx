@@ -15,6 +15,10 @@ export default function ChatConditions() {
           <Icon name="back" size={18} />
           {t('privacy.back')}
         </Link>
+        <span className="important-tag">
+          <Icon name="alert" size={16} />
+          {t('conditions.important')}
+        </span>
         <h1>{t('conditions.title')}</h1>
         <p className="legal-intro">{t('conditions.intro')}</p>
         {t('conditions.sections').map((section) => (

@@ -95,6 +95,7 @@ const paths = {
       <path d="M6 8.5l6 4.5 6-4.5" />
     </>
   ),
+  alert: <path d="M12 3L2 20.5h20L12 3zM12 10v4.5M12 17.5h.01" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   chevron: <path d="M6 9l6 6 6-6" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
