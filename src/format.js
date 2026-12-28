@@ -20,6 +20,7 @@ export function useFormatters(lang) {
     const monthLong = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
     const dayLong = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' });
     const dayMonth = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const dayYear = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
     const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
     const regions = new Intl.DisplayNames([lang], { type: 'region' });
     const toDate = (key) => new Date(`${key.length === 7 ? `${key}-01` : key}T00:00:00Z`);
@@ -34,6 +35,7 @@ export function useFormatters(lang) {
       monthLong: (key) => monthLong.format(toDate(key)),
       dayLong: (key) => dayLong.format(toDate(key)),
       dayMonth: (key) => dayMonth.format(toDate(key)),
+      dayYear: (key) => dayYear.format(toDate(key)),
       // An amount in its own currency (GHS 1,516); falls back to "1,516 XYZ" for codes Intl doesn't know.
       money: (n, currency) => {
         try {

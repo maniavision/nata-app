@@ -3,6 +3,7 @@ import { useI18n } from '../i18n.jsx';
 import { supabase } from '../supabase.js';
 import { useFormatters } from '../format.js';
 import StaffPage from '../components/StaffPage.jsx';
+import UserDetails from '../components/UserDetails.jsx';
 
 const LIMIT = 5000; // the most staff_users returns
 const PAGE_SIZE = 15;
@@ -24,7 +25,7 @@ const SOURCES = ['friend', 'whatsapp', 'facebook', 'instagram', 'tiktok', 'app_s
 const sourceOf = (u) => u.heard_about ?? (u.heard_about_at ? 'skipped' : 'notAsked');
 
 // Members (nata.profiles, deleted accounts left out), newest first. Staff only.
-export default function Users({ demoUsers = null }) {
+export default function Users({ demoUsers = null, demoActivity = null }) {
   const { t } = useI18n();
   const [reload, setReload] = useState(0);
   const [fetching, setFetching] = useState(false);
@@ -38,12 +39,12 @@ export default function Users({ demoUsers = null }) {
         </button>
       }
     >
-      <UsersContent demoUsers={demoUsers} reload={reload} onFetching={setFetching} />
+      <UsersContent demoUsers={demoUsers} demoActivity={demoActivity} reload={reload} onFetching={setFetching} />
     </StaffPage>
   );
 }
 
-function UsersContent({ demoUsers, reload, onFetching }) {
+function UsersContent({ demoUsers, demoActivity, reload, onFetching }) {
   const { t, lang } = useI18n();
   const fmt = useFormatters(lang);
   const [items, setItems] = useState(null);
@@ -56,6 +57,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
   const [platform, setPlatform] = useState('');
   const [appStatus, setAppStatus] = useState('');
   const [source, setSource] = useState('');
+  const [opened, setOpened] = useState(null); // the member whose details are shown
 
   const load = useCallback(async () => {
     setError('');
@@ -151,6 +153,20 @@ function UsersContent({ demoUsers, reload, onFetching }) {
   const pageRows = sorted.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
   const firstRow = (current - 1) * PAGE_SIZE + 1;
   const lastRow = firstRow + pageRows.length - 1;
+
+  const fullName = (u) => [u.first_name, u.last_name].filter(Boolean).join(' ') || t('users.details.noName');
+  const factsOf = (u) => [
+    [t('users.columns.phone'), showPhone(u.phone) && <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a>],
+    [t('users.columns.country'), countryName(u.country)],
+    [t('users.columns.status'), statusLabel(u.verification_status)],
+    [
+      t('users.columns.device'),
+      [platformLabel(u.platform), u.app_version && t('users.appVersion').replace('{v}', u.app_version)].filter(Boolean).join(' · '),
+    ],
+    [t('users.columns.lastSeen'), [appStatusLabel(u.app_status), u.last_seen_at && fmt.dateTime(u.last_seen_at)].filter(Boolean).join(' · ')],
+    [t('users.columns.heardAbout'), sourceLabel(sourceOf(u)) + (u.heard_about_other ? ` (${u.heard_about_other})` : '')],
+    [t('users.columns.createdAt'), fmt.dateTime(u.created_at)],
+  ];
 
   const COLUMNS = [
     ['first_name', 'firstName'],
@@ -268,7 +284,7 @@ function UsersContent({ demoUsers, reload, onFetching }) {
           {shown.length ? (
             <section className="dash-card">
               <div className="table-scroll">
-                <table className="dash-table static">
+                <table className="dash-table users-table">
                   <thead>
                     <tr>
                       {COLUMNS.map(([key, label]) => {
@@ -288,8 +304,13 @@ function UsersContent({ demoUsers, reload, onFetching }) {
                   </thead>
                   <tbody>
                     {pageRows.map((u) => (
-                      <tr key={u.id}>
-                        <td>{u.first_name || '–'}</td>
+                      // The phone link keeps working on its own; the name is a button for keyboards and screen readers.
+                      <tr key={u.id} onClick={(e) => !e.target.closest('a') && setOpened(u)}>
+                        <td>
+                          <button type="button" className="user-open" aria-haspopup="dialog" aria-label={t('users.details.open').replace('{name}', fullName(u))}>
+                            {u.first_name || '–'}
+                          </button>
+                        </td>
                         <td>{u.last_name || '–'}</td>
                         <td className="nowrap">
                           {showPhone(u.phone) ? <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a> : '–'}
@@ -344,6 +365,16 @@ function UsersContent({ demoUsers, reload, onFetching }) {
                     </button>
                   </div>
                 </nav>
+              )}
+              {opened && (
+                <UserDetails
+                  key={opened.id}
+                  user={opened}
+                  name={fullName(opened)}
+                  facts={factsOf(opened)}
+                  demoActivity={demoActivity}
+                  onClose={() => setOpened(null)}
+                />
               )}
             </section>
           ) : (

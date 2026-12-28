@@ -1451,3 +1451,55 @@ html.intro-open, html.intro-open body { overflow: hidden; }
   .conditions-card { padding: 28px 22px; border-radius: 24px; }
   .conditions-points { grid-template-columns: 1fr; gap: 20px; }
 }
+
+/* ---------- Users: one member's details ---------- */
+html.details-open { overflow: hidden; }
+.users-table td { white-space: nowrap; }
+.user-open { padding: 0; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+.users-table tr:hover .user-open { color: var(--accent); text-decoration-color: currentColor; }
+.user-open:focus-visible, .user-details button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.user-details {
+  width: min(820px, calc(100vw - 32px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.user-details::backdrop { background: rgba(16, 47, 53, 0.55); }
+.user-details-body { padding: 0 32px 32px; }
+.user-details-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0 14px; background: var(--background); }
+.user-details-head h2 { min-width: 0; font-size: 28px; font-weight: 800; color: var(--primary); overflow-wrap: anywhere; }
+.user-details-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: var(--card); color: var(--primary); cursor: pointer; }
+.user-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px 24px; margin: 0; }
+.user-facts dt { font-size: 13px; color: var(--muted-foreground); }
+.user-facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.user-facts a { color: inherit; }
+.user-details-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 18px; }
+.user-details-tabs button { padding: 14px 18px; border: 2px solid var(--border); border-radius: 16px; background: var(--card); color: var(--foreground); font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
+.user-details-tabs button:hover { border-color: var(--teal); }
+.user-details-tabs button[aria-pressed='true'] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.user-details-tabs b { display: block; font-family: var(--display); font-size: 28px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.user-details-section + .user-details-section { margin-top: 26px; }
+.user-details-section h3 { margin-bottom: 12px; font-size: 17px; color: var(--primary); }
+.user-details-empty { margin: 0; padding: 14px 0; color: var(--muted-foreground); }
+.user-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.user-entries li { padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+.user-entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.user-entry-head .pill { flex: none; margin-top: 2px; }
+.user-entry-head h4 { font-size: 17px; line-height: 1.35; color: var(--primary); overflow-wrap: anywhere; }
+.user-entry-head div > .user-route { display: block; margin-top: 2px; font-size: 15px; color: var(--muted-foreground); }
+@media (max-width: 560px) {
+  .user-details { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; }
+  .user-details-body { padding: 0 16px 24px; }
+  .user-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .user-details-tabs { gap: 8px; }
+  .user-details-tabs button { padding: 12px; font-size: 14px; }
+  .user-entries li { padding: 16px; }
+}

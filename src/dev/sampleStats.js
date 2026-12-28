@@ -401,3 +401,37 @@ export function sampleUsers() {
     app_status: i % 7 === 6 ? 'unknown' : i % 11 === 5 ? 'uninstalled' : [0, 1, 3, 12, 45, 90][i % 6] > 30 ? 'inactive' : 'active',
   }));
 }
+
+// One member's activity, as staff_user_activity returns it. Every third member has none.
+export function sampleUserActivity(user) {
+  const at = (d) => new Date(Date.now() - d * 86400000).toISOString();
+  const on = (d) => at(-d).slice(0, 10);
+  const lagos = { city: 'Lagos', country: 'NG' };
+  const houston = { city: 'Houston', country: 'US' };
+  const accra = { city: 'Accra', country: 'GH' };
+  const paris = { city: 'Paris', country: 'FR' };
+  const none = { trip_count: 0, parcel_count: 0, trip_alert_count: 0, parcel_alert_count: 0, trips: [], parcels: [], trip_alerts: [], parcel_alerts: [] };
+  if (Number(user.id) % 3 === 0) return none;
+  const parcel = {
+    description: null, category: 'other', size: null, weight_kg: null, items: [], departure_date: null, needed_by: null, asked: 0,
+    traveler: null, traveler_price: null, fee: null, currency: 'USD', declared_value: null, declared_currency: null,
+    paid_at: null, picked_up_at: null, delivered_at: null, cancelled_at: null,
+  };
+  return {
+    trip_count: 2, parcel_count: 3, trip_alert_count: 2, parcel_alert_count: 1,
+    trips: [
+      { id: 't1', from: lagos, to: houston, departure_date: on(12), arrival_date: on(13), status: 'live', max_weight_kg: 12, price_per_kg: 9.5, currency: 'USD', airline: 'United Airlines', categories: ['documents', 'apparel'], created_at: at(2), requests: 3, carried: 1 },
+      { id: 't2', from: paris, to: accra, departure_date: on(-40), arrival_date: on(-40), status: 'past', max_weight_kg: 5, price_per_kg: null, currency: 'EUR', airline: null, categories: [], created_at: at(55), requests: 0, carried: 0 },
+    ],
+    parcels: [
+      { ...parcel, id: 'p1', name: 'Running shoes', category: 'apparel', size: 'shoebox', weight_kg: 1.2, from: [accra, lagos], to: houston, needed_by: on(20), status: 'open', created_at: at(1) },
+      { ...parcel, id: 'p2', name: 'University degree', category: 'documents', size: 'envelope', weight_kg: 0.3, items: ['Degree', 'Transcript'], description: 'Original papers in a yellow envelope', from: [lagos], to: houston, departure_date: on(-10), status: 'delivered', asked: 2, traveler: 'Emeka Obi', traveler_price: 30, fee: 5, declared_value: 50, declared_currency: 'USD', created_at: at(18), paid_at: at(15), picked_up_at: at(11), delivered_at: at(9) },
+      { ...parcel, id: 'p3', name: 'Phone', category: 'electronics', weight_kg: 0.5, from: [paris], to: accra, departure_date: on(-60), status: 'cancelled', asked: 1, traveler: 'Ama Asante', created_at: at(70), cancelled_at: at(66) },
+    ],
+    trip_alerts: [
+      { id: 'a1', from: lagos, to: houston, min_weight_kg: 2, max_alerts: 10, alerts_sent: 4, created_at: at(18) },
+      { id: 'a2', from: accra, to: paris, min_weight_kg: null, max_alerts: null, alerts_sent: 0, created_at: at(30) },
+    ],
+    parcel_alerts: [{ id: 'a3', from: lagos, to: houston, max_weight_kg: 12, created_at: at(2) }],
+  };
+}
