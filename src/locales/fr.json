@@ -1499,6 +1499,23 @@
   },
   "users": {
     "details": {
+      "emergency": {
+        "show": "Afficher le contact d'urgence",
+        "hide": "Masquer le contact d'urgence",
+        "none": "Ce membre n'a pas enregistré de contact d'urgence.",
+        "note": "Réservé au support, quand le membre est injoignable. Ne le communiquez jamais à d'autres membres.",
+        "name": "Nom",
+        "phone": "Téléphone",
+        "relationship": "Lien",
+        "updated": "Dernière mise à jour",
+        "notInstalled": "Les contacts d'urgence ne sont pas encore installés dans la base de données (staff_user_emergency_contact est absente).",
+        "relationships": {
+          "friend": "Ami(e)",
+          "relative": "Famille",
+          "partner": "Conjoint(e)",
+          "colleague": "Collègue"
+        }
+      },
       "open": "Voir le détail de {name}",
       "close": "Fermer",
       "show": "Afficher",

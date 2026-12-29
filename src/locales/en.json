@@ -1499,6 +1499,23 @@
   },
   "users": {
     "details": {
+      "emergency": {
+        "show": "Show emergency contact",
+        "hide": "Hide emergency contact",
+        "none": "This member hasn't saved an emergency contact.",
+        "note": "Only for support, when the member can't be reached. Never share it with other members.",
+        "name": "Name",
+        "phone": "Phone",
+        "relationship": "Relationship",
+        "updated": "Last updated",
+        "notInstalled": "Emergency contacts aren't set up in the database yet (staff_user_emergency_contact is missing).",
+        "relationships": {
+          "friend": "Friend",
+          "relative": "Relative",
+          "partner": "Partner",
+          "colleague": "Colleague"
+        }
+      },
       "open": "See details of {name}",
       "close": "Close",
       "show": "Show",

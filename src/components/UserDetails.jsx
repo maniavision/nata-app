@@ -13,7 +13,7 @@ const TABS = ['trips', 'parcels', 'alerts'];
 
 // One member's trips, parcels and alerts (staff_user_activity), over the users list. `facts` are the
 // list's own columns, already formatted: [label, content].
-export default function UserDetails({ user, name, facts, demoActivity, onClose }) {
+export default function UserDetails({ user, name, facts, demoActivity, demoContact, onClose }) {
   const { t, lang } = useI18n();
   const fmt = useFormatters(lang);
   const dialogRef = useRef(null);
@@ -77,6 +77,8 @@ export default function UserDetails({ user, name, facts, demoActivity, onClose }
         </header>
 
         <Facts rows={facts} />
+
+        <EmergencyContact user={user} demoContact={demoContact} />
 
         {error && (
           <p className="auth-error" role="alert">
@@ -181,6 +183,57 @@ export default function UserDetails({ user, name, facts, demoActivity, onClose }
         )}
       </div>
     </dialog>
+  );
+}
+
+// The member's emergency contact (staff_user_emergency_contact). Only loaded when staff ask for it: members are told
+// it's for support, when they can't be reached.
+function EmergencyContact({ user, demoContact }) {
+  const { t, lang } = useI18n();
+  const fmt = useFormatters(lang);
+  const e = (key) => t(`users.details.emergency.${key}`);
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [contact, setContact] = useState(undefined); // undefined: not loaded; null: none saved
+  const [error, setError] = useState('');
+
+  const toggle = async () => {
+    setOpen(!open);
+    if (open || loading || contact !== undefined) return;
+    setError('');
+    setLoading(true);
+    const { data, error: err } = demoContact
+      ? { data: demoContact(user) }
+      : await supabase.rpc('staff_user_emergency_contact', { p_user: user.id });
+    setLoading(false);
+    if (err) setError(err.code === 'PGRST202' ? 'users.details.emergency.notInstalled' : 'dashboard.errors.loadFailed');
+    else setContact(data ?? null);
+  };
+
+  return (
+    <div className="user-emergency">
+      <button type="button" className="user-emergency-toggle" aria-expanded={open} aria-controls="user-emergency" onClick={toggle}>
+        {e(open ? 'hide' : 'show')}
+      </button>
+      <div id="user-emergency" className="user-emergency-panel" aria-live="polite" hidden={!open}>
+        {loading && <p>{t('dashboard.loading')}</p>}
+        {error && <p className="auth-error">{t(error)}</p>}
+        {contact === null && <p>{e('none')}</p>}
+        {contact && (
+          <>
+            <Facts
+              rows={[
+                [e('name'), contact.full_name],
+                [e('phone'), <a href={`tel:${contact.phone}`}>{contact.phone}</a>],
+                [e('relationship'), e('relationships')[contact.relationship] ?? contact.relationship],
+                [e('updated'), fmt.dateTime(contact.updated_at)],
+              ]}
+            />
+            <p className="user-emergency-note">{e('note')}</p>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 

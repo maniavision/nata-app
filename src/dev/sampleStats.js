@@ -435,3 +435,9 @@ export function sampleUserActivity(user) {
     parcel_alerts: [{ id: 'a3', from: lagos, to: houston, max_weight_kg: 12, created_at: at(2) }],
   };
 }
+
+// A sample emergency contact; every third member hasn't saved one.
+export function sampleUserContact(user) {
+  if (Number(user.id) % 3 === 0) return null;
+  return { full_name: 'Sample Contact', phone: '+12025550143', relationship: 'relative', updated_at: new Date(Date.now() - 12 * 86400000).toISOString() };
+}

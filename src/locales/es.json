@@ -1499,6 +1499,23 @@
   },
   "users": {
     "details": {
+      "emergency": {
+        "show": "Mostrar contacto de emergencia",
+        "hide": "Ocultar contacto de emergencia",
+        "none": "Este miembro no ha guardado un contacto de emergencia.",
+        "note": "Solo para soporte, cuando no se puede contactar con el miembro. No lo compartas nunca con otros miembros.",
+        "name": "Nombre",
+        "phone": "Teléfono",
+        "relationship": "Relación",
+        "updated": "Última actualización",
+        "notInstalled": "Los contactos de emergencia aún no están instalados en la base de datos (falta staff_user_emergency_contact).",
+        "relationships": {
+          "friend": "Amigo/a",
+          "relative": "Familiar",
+          "partner": "Pareja",
+          "colleague": "Colega"
+        }
+      },
       "open": "Ver los detalles de {name}",
       "close": "Cerrar",
       "show": "Mostrar",

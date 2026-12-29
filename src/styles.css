@@ -1481,6 +1481,12 @@ html.details-open { overflow: hidden; }
 .user-facts dt { font-size: 13px; color: var(--muted-foreground); }
 .user-facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .user-facts a { color: inherit; }
+.user-emergency { margin-top: 22px; }
+.user-emergency-toggle { min-height: 44px; padding: 10px 18px; border: 2px solid var(--border); border-radius: 999px; background: var(--card); color: var(--primary); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.user-emergency-toggle:hover { border-color: var(--teal); }
+.user-emergency-panel { margin-top: 12px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+.user-emergency-panel p { margin: 0; color: var(--muted-foreground); }
+.user-emergency-panel .user-emergency-note { margin-top: 14px; font-size: 14px; }
 .user-details-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 18px; }
 .user-details-tabs button { padding: 14px 18px; border: 2px solid var(--border); border-radius: 16px; background: var(--card); color: var(--foreground); font: inherit; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; }
 .user-details-tabs button:hover { border-color: var(--teal); }

@@ -25,7 +25,7 @@ const SOURCES = ['friend', 'whatsapp', 'facebook', 'instagram', 'tiktok', 'app_s
 const sourceOf = (u) => u.heard_about ?? (u.heard_about_at ? 'skipped' : 'notAsked');
 
 // Members (nata.profiles, deleted accounts left out), newest first. Staff only.
-export default function Users({ demoUsers = null, demoActivity = null }) {
+export default function Users({ demoUsers = null, demoActivity = null, demoContact = null }) {
   const { t } = useI18n();
   const [reload, setReload] = useState(0);
   const [fetching, setFetching] = useState(false);
@@ -39,12 +39,12 @@ export default function Users({ demoUsers = null, demoActivity = null }) {
         </button>
       }
     >
-      <UsersContent demoUsers={demoUsers} demoActivity={demoActivity} reload={reload} onFetching={setFetching} />
+      <UsersContent demoUsers={demoUsers} demoActivity={demoActivity} demoContact={demoContact} reload={reload} onFetching={setFetching} />
     </StaffPage>
   );
 }
 
-function UsersContent({ demoUsers, demoActivity, reload, onFetching }) {
+function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching }) {
   const { t, lang } = useI18n();
   const fmt = useFormatters(lang);
   const [items, setItems] = useState(null);
@@ -373,6 +373,7 @@ function UsersContent({ demoUsers, demoActivity, reload, onFetching }) {
                   name={fullName(opened)}
                   facts={factsOf(opened)}
                   demoActivity={demoActivity}
+                  demoContact={demoContact}
                   onClose={() => setOpened(null)}
                 />
               )}
