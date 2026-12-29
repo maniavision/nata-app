@@ -663,6 +663,7 @@
     "tabs": {
       "overview": "Resumen",
       "users": "Usuarios",
+      "signups": "Registros sin terminar",
       "kpis": "Métricas clave",
       "feedback": "Opiniones sobre la app",
       "routes": "Alertas de rutas",
@@ -691,6 +692,28 @@
     "noMatch": "Ninguna opinión coincide con estos filtros.",
     "errors": {
       "notInstalled": "Las opiniones aún no están configuradas en la base de datos (falta support_app_feedback)."
+    }
+  },
+  "signups": {
+    "title": "Registros sin terminar",
+    "subtitle": "Personas que pidieron un código de registro en los últimos 30 días pero aún no tienen cuenta. Se actualiza una vez al día.",
+    "count": "Personas: {n}",
+    "checked": "Última revisión: {d}",
+    "neverChecked": "Aún sin revisar",
+    "search": "Buscar",
+    "searchPlaceholder": "Nombre o número de teléfono",
+    "name": "Nombre",
+    "lastCode": "Último código",
+    "codes": "Códigos recibidos",
+    "notDelivered": "Entrega sin confirmar",
+    "empty": "Nadie está bloqueado.",
+    "noMatch": "Nadie coincide con tu búsqueda.",
+    "note": "Nunca le pidas su código a nadie. Cada línea se borra a los 30 días, o cuando la persona ya tiene cuenta.",
+    "errors": {
+      "notInstalled": "La lista de registros sin terminar aún no está instalada en la base de datos (falta staff_unfinished_signups).",
+      "noKey": "La clave de Bird (BIRD_READ_KEY) no está configurada: solo se muestran los datos de Nata.",
+      "bird": "La última revisión no pudo leer los mensajes de Bird ({e}): puede faltar gente.",
+      "late": "La revisión diaria no se ha hecho desde hace más de un día: puede faltar gente."
     }
   },
   "routes": {

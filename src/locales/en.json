@@ -663,6 +663,7 @@
     "tabs": {
       "overview": "Overview",
       "users": "Users",
+      "signups": "Unfinished sign-ups",
       "kpis": "Key metrics",
       "feedback": "App feedback",
       "routes": "Route alerts",
@@ -691,6 +692,28 @@
     "noMatch": "No feedback matches these filters.",
     "errors": {
       "notInstalled": "App feedback isn't set up in the database yet (support_app_feedback is missing)."
+    }
+  },
+  "signups": {
+    "title": "Unfinished sign-ups",
+    "subtitle": "People who asked for a sign-up code in the last 30 days but still have no account. Updated once a day.",
+    "count": "People: {n}",
+    "checked": "Last check {d}",
+    "neverChecked": "Not checked yet",
+    "search": "Search",
+    "searchPlaceholder": "Name or phone number",
+    "name": "Name",
+    "lastCode": "Last code",
+    "codes": "Codes received",
+    "notDelivered": "Delivery not confirmed",
+    "empty": "Nobody is stuck.",
+    "noMatch": "Nobody matches your search.",
+    "note": "Never ask anyone for their code. Each line is erased after 30 days, or once the person has an account.",
+    "errors": {
+      "notInstalled": "The list of unfinished sign-ups isn't set up in the database yet (staff_unfinished_signups is missing).",
+      "noKey": "The Bird key (BIRD_READ_KEY) isn't set, so only Nata's own records are listed.",
+      "bird": "The last check couldn't read Bird's messages ({e}), so some people may be missing.",
+      "late": "The daily check hasn't run for more than a day, so some people may be missing."
     }
   },
   "routes": {

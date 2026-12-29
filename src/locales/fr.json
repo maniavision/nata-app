@@ -663,6 +663,7 @@
     "tabs": {
       "overview": "Vue d'ensemble",
       "users": "Utilisateurs",
+      "signups": "Inscriptions inachevées",
       "kpis": "Indicateurs clés",
       "feedback": "Avis sur l'app",
       "routes": "Alertes trajets",
@@ -691,6 +692,28 @@
     "noMatch": "Aucun avis ne correspond à ces filtres.",
     "errors": {
       "notInstalled": "Les avis ne sont pas encore configurés dans la base de données (support_app_feedback manquant)."
+    }
+  },
+  "signups": {
+    "title": "Inscriptions inachevées",
+    "subtitle": "Les personnes qui ont demandé un code d'inscription ces 30 derniers jours mais n'ont toujours pas de compte. Mis à jour une fois par jour.",
+    "count": "Personnes : {n}",
+    "checked": "Dernière vérification le {d}",
+    "neverChecked": "Pas encore vérifié",
+    "search": "Rechercher",
+    "searchPlaceholder": "Nom ou numéro de téléphone",
+    "name": "Nom",
+    "lastCode": "Dernier code",
+    "codes": "Codes reçus",
+    "notDelivered": "Réception non confirmée",
+    "empty": "Personne n'est bloqué.",
+    "noMatch": "Personne ne correspond à votre recherche.",
+    "note": "Ne demandez jamais son code à quelqu'un. Chaque ligne est effacée après 30 jours, ou dès que la personne a un compte.",
+    "errors": {
+      "notInstalled": "La liste des inscriptions inachevées n'est pas encore installée dans la base de données (staff_unfinished_signups est absente).",
+      "noKey": "La clé Bird (BIRD_READ_KEY) n'est pas configurée : seules les données de Nata sont affichées.",
+      "bird": "La dernière vérification n'a pas pu lire les messages de Bird ({e}) : il peut manquer des personnes.",
+      "late": "La vérification quotidienne n'a pas eu lieu depuis plus d'un jour : il peut manquer des personnes."
     }
   },
   "routes": {

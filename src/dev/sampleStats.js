@@ -452,3 +452,18 @@ export function sampleRouteMembers(route) {
       min_weight_kg: i % 3 ? null : 2.5, max_alerts: i % 2 ? 10 : null, alerts_sent: i % 4,
     }));
 }
+
+// Same shape as public.staff_unfinished_signups.
+export function sampleSignups() {
+  const at = (h) => new Date(Date.now() - h * 3600000).toISOString();
+  return {
+    checked_at: at(5),
+    error: null,
+    people: Array.from({ length: 19 }, (_, i) => ({
+      phone: String(2348000000000 + i * 7654321),
+      name: i % 3 ? null : ['Sample Person', 'Test Sender', 'Demo Traveler'][(i / 3) % 3],
+      codes: i % 4 === 3 ? 0 : (i % 3) + 1,
+      last_at: at(2 + i * 31),
+    })),
+  };
+}
