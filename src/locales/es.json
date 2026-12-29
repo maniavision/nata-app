@@ -694,9 +694,15 @@
     }
   },
   "routes": {
+    "clickHint": "Haz clic en una ruta para ver quién la guardó.",
+    "savedByOne": "guardada por {n} miembro",
+    "savedBy": "guardada por {n} miembros",
+    "noMembers": "Ya nadie tiene una alerta en esta ruta.",
+    "alertCreated": "Alerta creada",
+    "deletedAccount": "Cuenta eliminada",
     "title": "Alertas de rutas",
     "subtitle": "Las rutas sobre las que más miembros quieren recibir un aviso cuando un viajero publica un viaje.",
-    "cardTitle": "Las {n} rutas más seguidas",
+    "cardTitle": "Todas las rutas ({n})",
     "uncovered": "{n} de ellas no tienen ningún viaje próximo: demanda esperando viajeros.",
     "allCovered": "Todas tienen al menos un viaje próximo activo.",
     "member": "miembro",
@@ -707,6 +713,7 @@
     "since": "Primera alerta el {d}",
     "empty": "Aún no hay alertas. Los miembros las añaden desde Perfil > Alertas de rutas en la app.",
     "errors": {
+      "membersNotInstalled": "La lista de miembros aún no está instalada en la base de datos (falta staff_route_alert_members).",
       "notInstalled": "Las alertas de rutas aún no están configuradas en la base de datos (falta top_route_alerts)."
     }
   },

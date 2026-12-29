@@ -18,7 +18,7 @@ import Work from './pages/Work.jsx';
 import GetApp from './pages/GetApp.jsx';
 import Users from './pages/Users.jsx';
 import { KeyMetricsPage, MarketplacePage, MoneyPage, TrustGrowthPage } from './pages/StaffMetrics.jsx';
-import { sampleFeedback, sampleMetricsDemo, sampleRoutes, sampleStats, sampleUserActivity, sampleUserContact, sampleUsers } from './dev/sampleStats.js';
+import { sampleFeedback, sampleMetricsDemo, sampleRouteMembers, sampleRoutes, sampleStats, sampleUserActivity, sampleUserContact, sampleUsers } from './dev/sampleStats.js';
 import { sampleWorkApi } from './dev/sampleWork.js';
 
 // Scroll to the hash target after navigating (e.g. "/#faq" from the privacy page), else to the top.
@@ -73,7 +73,7 @@ export default function App() {
             <Route path="/dashboard/money/preview" element={<MoneyPage demo={sampleMetricsDemo} />} />
             <Route path="/dashboard/trust/preview" element={<TrustGrowthPage demo={sampleMetricsDemo} />} />
             <Route path="/feedback/preview" element={<Feedback demoFeedback={sampleFeedback} />} />
-            <Route path="/routes/preview" element={<RouteAlerts demoRoutes={sampleRoutes} />} />
+            <Route path="/routes/preview" element={<RouteAlerts demoRoutes={sampleRoutes} demoMembers={sampleRouteMembers} />} />
             <Route path="/estimate/preview" element={<PriceEstimate demo />} />
             <Route path="/work/preview" element={<Work demoApi={sampleWorkApi()} />} />
           </>

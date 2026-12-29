@@ -694,9 +694,15 @@
     }
   },
   "routes": {
+    "clickHint": "Cliquez sur un trajet pour voir qui l'a enregistré.",
+    "savedByOne": "enregistré par {n} membre",
+    "savedBy": "enregistré par {n} membres",
+    "noMembers": "Plus personne n'a d'alerte sur ce trajet.",
+    "alertCreated": "Alerte créée le",
+    "deletedAccount": "Compte supprimé",
     "title": "Alertes trajets",
     "subtitle": "Les trajets pour lesquels les membres veulent le plus être alertés quand un voyageur publie un voyage.",
-    "cardTitle": "Top {n} des trajets",
+    "cardTitle": "Tous les trajets ({n})",
     "uncovered": "{n} d'entre eux n'ont aucun voyage à venir : une demande qui attend des voyageurs.",
     "allCovered": "Chacun d'eux a au moins un voyage à venir.",
     "member": "membre",
@@ -707,6 +713,7 @@
     "since": "Première alerte le {d}",
     "empty": "Aucune alerte pour l'instant. Les membres les ajoutent depuis Profil > Alertes trajets dans l'app.",
     "errors": {
+      "membersNotInstalled": "La liste des membres n'est pas encore installée dans la base de données (staff_route_alert_members est absente).",
       "notInstalled": "Les alertes trajets ne sont pas encore configurées dans la base de données (top_route_alerts manquant)."
     }
   },

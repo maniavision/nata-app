@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n.jsx';
 import { supabase } from '../supabase.js';
-import { useFormatters } from '../format.js';
+import { phoneDigits, showPhone, useFormatters } from '../format.js';
 import StaffPage from '../components/StaffPage.jsx';
+import Pager, { paginate } from '../components/Pager.jsx';
 import UserDetails from '../components/UserDetails.jsx';
 
 const LIMIT = 5000; // the most staff_users returns
 const PAGE_SIZE = 15;
 const STATUSES = ['verified', 'pending', 'unverified', 'rejected'];
-// Phone numbers are stored as digits without the '+'. Searches ignore spaces, dashes, '+' and a leading '00'.
-const phoneDigits = (v) => (v ?? '').replace(/\D/g, '');
+// Phone searches ignore spaces, dashes, '+' and a leading '00'.
 const phoneQueryDigits = (v) => phoneDigits(v).replace(/^00/, '');
-const showPhone = (v) => (phoneDigits(v) ? `+${phoneDigits(v)}` : '');
 const PILL = { verified: 'pill-teal', pending: 'pill-muted', rejected: 'pill-coral', unverified: 'pill-muted' };
 const PLATFORMS = ['ios', 'android'];
 // App status (staff_users.app_status): seen in the last 30 days, seen before that, a push refused since (most likely
@@ -148,11 +147,7 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
   // 15 rows a page; any change to the filters, search or sort goes back to page 1.
   const [page, setPage] = useState(1);
   useEffect(() => setPage(1), [status, country, query, phone, phoneMode, platform, appStatus, source, sort]);
-  const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
-  const current = Math.min(page, pages);
-  const pageRows = sorted.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
-  const firstRow = (current - 1) * PAGE_SIZE + 1;
-  const lastRow = firstRow + pageRows.length - 1;
+  const view = paginate(sorted, page, PAGE_SIZE);
 
   const fullName = (u) => [u.first_name, u.last_name].filter(Boolean).join(' ') || t('users.details.noName');
   const factsOf = (u) => [
@@ -303,7 +298,7 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
                     </tr>
                   </thead>
                   <tbody>
-                    {pageRows.map((u) => (
+                    {view.rows.map((u) => (
                       // The phone link keeps working on its own; the name is a button for keyboards and screen readers.
                       <tr key={u.id} onClick={(e) => !e.target.closest('a') && setOpened(u)}>
                         <td>
@@ -345,27 +340,7 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
                   </tbody>
                 </table>
               </div>
-              {pages > 1 && (
-                <nav className="pager" aria-label={t('users.pager.label')}>
-                  <span className="pager-range">
-                    {t('users.pager.range')
-                      .replace('{from}', fmt.number(firstRow))
-                      .replace('{to}', fmt.number(lastRow))
-                      .replace('{total}', fmt.number(sorted.length))}
-                  </span>
-                  <div className="pager-buttons">
-                    <button type="button" className="btn-secondary btn-small" onClick={() => setPage(current - 1)} disabled={current === 1}>
-                      {t('users.pager.previous')}
-                    </button>
-                    <span className="pager-page" aria-live="polite">
-                      {t('users.pager.page').replace('{n}', fmt.number(current)).replace('{total}', fmt.number(pages))}
-                    </span>
-                    <button type="button" className="btn-secondary btn-small" onClick={() => setPage(current + 1)} disabled={current === pages}>
-                      {t('users.pager.next')}
-                    </button>
-                  </div>
-                </nav>
-              )}
+              <Pager view={view} total={sorted.length} onPage={setPage} />
               {opened && (
                 <UserDetails
                   key={opened.id}

@@ -1,5 +1,9 @@
 import { useMemo } from 'react';
 
+// Phone numbers are stored as digits without the '+'.
+export const phoneDigits = (v) => (v ?? '').replace(/\D/g, '');
+export const showPhone = (v) => (phoneDigits(v) ? `+${phoneDigits(v)}` : '');
+
 // Number, money, date and country formatting for the staff pages, in the site's language.
 export function useFormatters(lang) {
   return useMemo(() => {

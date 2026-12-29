@@ -122,6 +122,7 @@ export function sampleRoutes() {
     ['Houston', 'US', 'Lagos', 'NG', 19, 0, 40], ['Douala', 'CM', 'Brussels', 'BE', 14, 1, 33],
     ['Dakar', 'SN', 'Paris', 'FR', 11, 0, 29], ['Kinshasa', 'CD', 'Brussels', 'BE', 9, 0, 20],
     ['Nairobi', 'KE', 'London', 'GB', 6, 1, 12], ['Toronto', 'CA', 'Accra', 'GH', 4, 0, 5],
+    ...['Lyon', 'Lille', 'Nice', 'Nantes', 'Bordeaux', 'Marseille', 'Toulouse'].map((c, i) => [c, 'FR', 'Dakar', 'SN', i < 3 ? 2 : 1, i % 2, 4]),
   ].map(([fc, fco, tc, tco, members, live, days]) => ({
     from_city: fc, from_country: fco, to_city: tc, to_country: tco, members, live_trips: live, first_saved: at(days),
   }));
@@ -440,4 +441,14 @@ export function sampleUserActivity(user) {
 export function sampleUserContact(user) {
   if (Number(user.id) % 3 === 0) return null;
   return { full_name: 'Sample Contact', phone: '+12025550143', relationship: 'relative', updated_at: new Date(Date.now() - 12 * 86400000).toISOString() };
+}
+
+// Same shape as public.staff_route_alert_members: as many sample members as the route's count.
+export function sampleRouteMembers(route) {
+  return sampleUsers()
+    .slice(0, route.members)
+    .map((u, i) => ({
+      ...u, deleted: i === 3, created_at: new Date(Date.now() - (i + 1) * 86400000).toISOString(),
+      min_weight_kg: i % 3 ? null : 2.5, max_alerts: i % 2 ? 10 : null, alerts_sent: i % 4,
+    }));
 }

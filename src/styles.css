@@ -995,8 +995,12 @@ h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.01em
 .route-list li:first-child { border-top: 0; }
 .route-rank { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--secondary); font-family: var(--display); font-weight: 800; font-size: 13px; color: var(--primary); }
 .route-main { display: grid; gap: 8px; min-width: 0; }
-.route-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.route-list li { cursor: pointer; }
+.route-name { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
 .route-name b { color: var(--primary); }
+.route-list li:hover .route-name b { text-decoration: underline; text-underline-offset: 4px; }
+.route-name:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.route-members-intro { margin: 0 0 18px; color: var(--muted-foreground); }
 .route-country { font-size: 13px; color: var(--muted-foreground); }
 .route-arrow { color: var(--accent); font-weight: 700; margin: 0 2px; }
 .route-track { display: block; height: 8px; border-radius: 4px; background: var(--chart-grid); overflow: hidden; }
@@ -1499,7 +1503,7 @@ html.details-open { overflow: hidden; }
 .user-entries li { padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
 .user-entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .user-entry-head .pill { flex: none; margin-top: 2px; }
-.user-entry-head h4 { font-size: 17px; line-height: 1.35; color: var(--primary); overflow-wrap: anywhere; }
+.user-entry-head h3, .user-entry-head h4 { font-size: 17px; line-height: 1.35; color: var(--primary); overflow-wrap: anywhere; }
 .user-entry-head div > .user-route { display: block; margin-top: 2px; font-size: 15px; color: var(--muted-foreground); }
 @media (max-width: 560px) {
   .user-details { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; }

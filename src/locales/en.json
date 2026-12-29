@@ -694,9 +694,15 @@
     }
   },
   "routes": {
+    "clickHint": "Click a route to see who saved it.",
+    "savedByOne": "saved by {n} member",
+    "savedBy": "saved by {n} members",
+    "noMembers": "Nobody has an alert on this route anymore.",
+    "alertCreated": "Alert created",
+    "deletedAccount": "Account deleted",
     "title": "Route alerts",
     "subtitle": "The routes members most want to be alerted about when a traveler posts a trip.",
-    "cardTitle": "Top {n} routes",
+    "cardTitle": "All routes ({n})",
     "uncovered": "{n} of them have no upcoming live trip: demand waiting for travelers.",
     "allCovered": "Every one of them has at least one upcoming live trip.",
     "member": "member",
@@ -707,6 +713,7 @@
     "since": "First saved {d}",
     "empty": "No route alerts yet. Members add them from Profile > Route alerts in the app.",
     "errors": {
+      "membersNotInstalled": "The list of members isn't set up in the database yet (staff_route_alert_members is missing).",
       "notInstalled": "Route alert figures aren't set up in the database yet (top_route_alerts is missing)."
     }
   },
