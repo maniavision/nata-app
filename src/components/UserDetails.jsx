@@ -1,24 +1,34 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '../i18n.jsx';
 import { supabase } from '../supabase.js';
-import { useFormatters } from '../format.js';
+import { showPhone, useFormatters } from '../format.js';
 import DetailsDialog, { Facts } from './DetailsDialog.jsx';
 
 export const TRIP_PILL = { live: 'pill-teal', completed: 'pill-teal', cancelled: 'pill-coral' };
-const PARCEL_PILL = {
+export const PARCEL_PILL = {
   open: 'pill-teal', accepted: 'pill-teal', paid: 'pill-teal', handed_off: 'pill-teal', delivered: 'pill-teal',
   declined: 'pill-coral', cancelled: 'pill-coral',
 };
 const TABS = ['trips', 'parcels', 'alerts'];
 
+// What the trips and parcels lists know about the member behind a row, as `facts` for UserDetails.
+export const memberFacts = (u, t, fmt) => [
+  [t('users.columns.phone'), showPhone(u.phone) && <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a>],
+  [t('users.columns.country'), u.country && fmt.country(u.country)],
+  [t('users.columns.status'), t('users.status')[u.verification_status] ?? u.verification_status],
+  [t('users.columns.createdAt'), u.created_at && fmt.dateTime(u.created_at)],
+  [t('trips.account'), u.deleted && t('routes.deletedAccount')],
+];
+
 // One member's trips, parcels and alerts (staff_user_activity), over the users list. `facts` are the
-// list's own columns, already formatted: [label, content]. `tripId`: the trip staff clicked, listed first and marked.
-export default function UserDetails({ user, name, facts, tripId, demoActivity, demoContact, onClose }) {
+// list's own columns, already formatted: [label, content]. `tripId` or
+// `parcelId`: the one staff clicked, listed first and marked.
+export default function UserDetails({ user, name, facts, tripId, parcelId, demoActivity, demoContact, onClose }) {
   const { t, lang } = useI18n();
   const fmt = useFormatters(lang);
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState('trips');
+  const [tab, setTab] = useState(parcelId ? 'parcels' : 'trips');
 
   const load = useCallback(async () => {
     setError('');
@@ -48,7 +58,7 @@ export default function UserDetails({ user, name, facts, tripId, demoActivity, d
     parcels: data.parcel_count,
     alerts: data.trip_alert_count + data.parcel_alert_count,
   };
-  const trips = data && [...data.trips].sort((a, b) => (b.id === tripId) - (a.id === tripId));
+  const clickedFirst = (items, id) => [...items].sort((a, b) => (b.id === id) - (a.id === id));
   const day = (iso) => (iso ? fmt.dayYear(iso) : '');
   const kg = (n) => (n == null ? '' : `${fmt.number(Number(n))} kg`);
   const money = (n, currency) => (n == null || !currency ? '' : fmt.money(Number(n), currency));
@@ -78,7 +88,7 @@ export default function UserDetails({ user, name, facts, tripId, demoActivity, d
           </div>
 
           {tab === 'trips' && (
-            <List items={trips} total={data.trip_count} empty={d('noTrips')} fmt={fmt} more={d('more')}>
+            <List items={clickedFirst(data.trips, tripId)} total={data.trip_count} empty={d('noTrips')} fmt={fmt} more={d('more')}>
               {(trip) => (
                 <Entry
                   key={trip.id}
@@ -102,12 +112,17 @@ export default function UserDetails({ user, name, facts, tripId, demoActivity, d
           )}
 
           {tab === 'parcels' && (
-            <List items={data.parcels} total={data.parcel_count} empty={d('noParcels')} fmt={fmt} more={d('more')}>
+            <List items={clickedFirst(data.parcels, parcelId)} total={data.parcel_count} empty={d('noParcels')} fmt={fmt} more={d('more')}>
               {(p) => (
                 <Entry
                   key={p.id}
                   title={p.name || p.items.join(', ') || p.description || d('unnamed')}
-                  sub={<Route from={p.from ?? []} to={p.to} fmt={fmt} or={d('or')} />}
+                  sub={
+                    <>
+                      <Route from={p.from ?? []} to={p.to} fmt={fmt} or={d('or')} />
+                      {p.id === parcelId && <span className="user-route">{d('selectedParcel')}</span>}
+                    </>
+                  }
                   pill={<span className={`pill ${PARCEL_PILL[p.status] ?? 'pill-muted'}`}>{label('parcelStatus', p.status)}</span>}
                   rows={[
                     [d('contents'), p.items.length > 1 ? p.items.join(', ') : ''],

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '../i18n.jsx';
 import { supabase } from '../supabase.js';
-import { showPhone, useFormatters } from '../format.js';
+import { useFormatters } from '../format.js';
 import StaffPage from '../components/StaffPage.jsx';
 import Pager, { paginate } from '../components/Pager.jsx';
-import UserDetails, { TRIP_PILL } from '../components/UserDetails.jsx';
+import UserDetails, { memberFacts, TRIP_PILL } from '../components/UserDetails.jsx';
 
 const PAGE_SIZE = 15;
 const STATUSES = ['live', 'pending_review', 'past', 'completed', 'cancelled'];
@@ -69,14 +69,6 @@ function TripsContent({ demoTrips, demoActivity, demoContact, reload, onFetching
       (!q || [nameOf(trip.traveler), placeText(trip.from), placeText(trip.to)].some((v) => v.toLowerCase().includes(q))),
   );
   const view = paginate(shown, page, PAGE_SIZE);
-
-  const factsOf = (u) => [
-    [t('users.columns.phone'), showPhone(u.phone) && <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a>],
-    [t('users.columns.country'), u.country && fmt.country(u.country)],
-    [t('users.columns.status'), t('users.status')[u.verification_status] ?? u.verification_status],
-    [t('users.columns.createdAt'), u.created_at && fmt.dateTime(u.created_at)],
-    [t('trips.account'), u.deleted && t('routes.deletedAccount')],
-  ];
 
   const stop = (place, date) => (
     <td>
@@ -176,7 +168,7 @@ function TripsContent({ demoTrips, demoActivity, demoContact, reload, onFetching
               key={opened.id}
               user={opened.traveler}
               name={nameOf(opened.traveler)}
-              facts={factsOf(opened.traveler)}
+              facts={memberFacts(opened.traveler, t, fmt)}
               tripId={opened.id}
               demoActivity={demoActivity}
               demoContact={demoContact}

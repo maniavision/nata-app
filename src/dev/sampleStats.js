@@ -487,3 +487,24 @@ export function sampleTrips() {
   }));
   return { total: trips.length, trips };
 }
+
+// Same shape as public.staff_parcels. The first three are parcels of sampleUserActivity.
+export function sampleParcels() {
+  const at = (d) => new Date(Date.now() - d * 86400000).toISOString();
+  const on = (d) => at(-d).slice(0, 10);
+  const places = [['Accra', 'GH'], ['Lagos', 'NG'], ['Houston', 'US'], ['Paris', 'FR'], ['Dakar', 'SN']].map(([city, country]) => ({ city, country }));
+  const names = ['Running shoes', 'University degree', 'Phone', null, 'Baby clothes', 'Laptop'];
+  const statuses = ['open', 'delivered', 'cancelled', 'pending', 'closed', 'handed_off', 'expired'];
+  const users = sampleUsers();
+  const parcels = Array.from({ length: 19 }, (_, i) => {
+    const posted = ['open', 'closed'].includes(statuses[i % 7]);
+    return {
+      id: `p${i + 1}`, name: names[i % 6], description: null, items: i % 6 === 1 ? ['Degree', 'Transcript'] : [],
+      status: statuses[i % 7], posted,
+      from: posted ? [places[i % 5], places[(i + 1) % 5]] : [places[i % 5]], to: places[(i + 2) % 5],
+      departure_date: posted ? null : on(10 - i * 6), needed_by: posted ? on(20 - i) : null, created_at: at(1 + i * 5),
+      sender: { ...users[[0, 1, 3][i] ?? i], deleted: i === 4 },
+    };
+  });
+  return { total: parcels.length, parcels };
+}

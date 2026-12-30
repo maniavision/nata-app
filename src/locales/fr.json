@@ -664,6 +664,7 @@
       "overview": "Vue d'ensemble",
       "users": "Utilisateurs",
       "trips": "Voyages",
+      "parcels": "Colis",
       "signups": "Inscriptions inachevées",
       "kpis": "Indicateurs clés",
       "feedback": "Avis sur l'app",
@@ -708,6 +709,30 @@
     "noMatch": "Aucun voyage ne correspond à ces filtres.",
     "errors": {
       "notInstalled": "La liste des voyages n'est pas encore installée dans la base de données (staff_trips est absente)."
+    }
+  },
+  "parcels": {
+    "title": "Colis",
+    "subtitle": "Tous les colis publiés par les membres ou envoyés à un voyageur, les plus récents d'abord. Cliquez sur un colis pour voir son expéditeur.",
+    "status": "Statut",
+    "allStatuses": "Tous les statuts",
+    "kind": "Mode",
+    "allKinds": "Tous les colis",
+    "posted": "Publié pour tous les voyageurs",
+    "sent": "Envoyé à un voyageur",
+    "search": "Recherche",
+    "searchPlaceholder": "Colis, expéditeur, ville ou pays",
+    "count": "{n} sur {total} colis",
+    "parcel": "Colis",
+    "sender": "Expéditeur",
+    "from": "De",
+    "to": "Vers",
+    "leaves": "Départ le {d}",
+    "neededBy": "Avant le {d}",
+    "empty": "Aucun colis pour le moment.",
+    "noMatch": "Aucun colis ne correspond à ces filtres.",
+    "errors": {
+      "notInstalled": "La liste des colis n'est pas encore installée dans la base de données (staff_parcels est absente)."
     }
   },
   "signups": {
@@ -1571,6 +1596,7 @@
       "more": "Les {n} plus récents sur {total}.",
       "or": "ou",
       "selectedTrip": "Le voyage choisi",
+      "selectedParcel": "Le colis choisi",
       "noTrips": "Aucun voyage pour l'instant.",
       "noParcels": "Aucun colis pour l'instant.",
       "tripAlerts": "Alertes pour les nouveaux voyages",

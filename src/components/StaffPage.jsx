@@ -8,6 +8,7 @@ const TABS = [
   { to: '/dashboard', key: 'overview' },
   { to: '/dashboard/users', key: 'users' },
   { to: '/dashboard/trips', key: 'trips' },
+  { to: '/dashboard/parcels', key: 'parcels' },
   { to: '/dashboard/signups', key: 'signups' },
   { to: '/dashboard/kpis', key: 'kpis' },
   { to: '/dashboard/marketplace', key: 'marketplace' },

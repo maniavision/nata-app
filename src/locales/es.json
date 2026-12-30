@@ -664,6 +664,7 @@
       "overview": "Resumen",
       "users": "Usuarios",
       "trips": "Viajes",
+      "parcels": "Paquetes",
       "signups": "Registros sin terminar",
       "kpis": "Métricas clave",
       "feedback": "Opiniones sobre la app",
@@ -708,6 +709,30 @@
     "noMatch": "Ningún viaje coincide con estos filtros.",
     "errors": {
       "notInstalled": "La lista de viajes aún no está instalada en la base de datos (falta staff_trips)."
+    }
+  },
+  "parcels": {
+    "title": "Paquetes",
+    "subtitle": "Todos los paquetes publicados por los miembros o enviados a un viajero, los más recientes primero. Haz clic en un paquete para ver a su remitente.",
+    "status": "Estado",
+    "allStatuses": "Todos los estados",
+    "kind": "Modo",
+    "allKinds": "Todos los paquetes",
+    "posted": "Publicado para todos los viajeros",
+    "sent": "Enviado a un viajero",
+    "search": "Buscar",
+    "searchPlaceholder": "Paquete, remitente, ciudad o país",
+    "count": "{n} de {total} paquetes",
+    "parcel": "Paquete",
+    "sender": "Remitente",
+    "from": "Desde",
+    "to": "Hasta",
+    "leaves": "Sale el {d}",
+    "neededBy": "Antes del {d}",
+    "empty": "Todavía no hay paquetes.",
+    "noMatch": "Ningún paquete coincide con estos filtros.",
+    "errors": {
+      "notInstalled": "La lista de paquetes aún no está instalada en la base de datos (falta staff_parcels)."
     }
   },
   "signups": {
@@ -1571,6 +1596,7 @@
       "more": "Los {n} más recientes de {total}.",
       "or": "o",
       "selectedTrip": "El viaje elegido",
+      "selectedParcel": "El paquete elegido",
       "noTrips": "Aún no hay viajes.",
       "noParcels": "Aún no hay paquetes.",
       "tripAlerts": "Alertas de nuevos viajes",
