@@ -4,7 +4,7 @@ import { supabase } from '../supabase.js';
 import { useFormatters } from '../format.js';
 import DetailsDialog, { Facts } from './DetailsDialog.jsx';
 
-const TRIP_PILL = { live: 'pill-teal', completed: 'pill-teal', cancelled: 'pill-coral' };
+export const TRIP_PILL = { live: 'pill-teal', completed: 'pill-teal', cancelled: 'pill-coral' };
 const PARCEL_PILL = {
   open: 'pill-teal', accepted: 'pill-teal', paid: 'pill-teal', handed_off: 'pill-teal', delivered: 'pill-teal',
   declined: 'pill-coral', cancelled: 'pill-coral',
@@ -12,8 +12,8 @@ const PARCEL_PILL = {
 const TABS = ['trips', 'parcels', 'alerts'];
 
 // One member's trips, parcels and alerts (staff_user_activity), over the users list. `facts` are the
-// list's own columns, already formatted: [label, content].
-export default function UserDetails({ user, name, facts, demoActivity, demoContact, onClose }) {
+// list's own columns, already formatted: [label, content]. `tripId`: the trip staff clicked, listed first and marked.
+export default function UserDetails({ user, name, facts, tripId, demoActivity, demoContact, onClose }) {
   const { t, lang } = useI18n();
   const fmt = useFormatters(lang);
   const [data, setData] = useState(null);
@@ -48,6 +48,7 @@ export default function UserDetails({ user, name, facts, demoActivity, demoConta
     parcels: data.parcel_count,
     alerts: data.trip_alert_count + data.parcel_alert_count,
   };
+  const trips = data && [...data.trips].sort((a, b) => (b.id === tripId) - (a.id === tripId));
   const day = (iso) => (iso ? fmt.dayYear(iso) : '');
   const kg = (n) => (n == null ? '' : `${fmt.number(Number(n))} kg`);
   const money = (n, currency) => (n == null || !currency ? '' : fmt.money(Number(n), currency));
@@ -77,11 +78,12 @@ export default function UserDetails({ user, name, facts, demoActivity, demoConta
           </div>
 
           {tab === 'trips' && (
-            <List items={data.trips} total={data.trip_count} empty={d('noTrips')} fmt={fmt} more={d('more')}>
+            <List items={trips} total={data.trip_count} empty={d('noTrips')} fmt={fmt} more={d('more')}>
               {(trip) => (
                 <Entry
                   key={trip.id}
                   title={<Route from={[trip.from]} to={trip.to} fmt={fmt} />}
+                  sub={trip.id === tripId && <span className="user-route">{d('selectedTrip')}</span>}
                   pill={<span className={`pill ${TRIP_PILL[trip.status] ?? 'pill-muted'}`}>{label('tripStatus', trip.status)}</span>}
                   rows={[
                     [d('departure'), day(trip.departure_date)],

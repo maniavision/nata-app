@@ -663,6 +663,7 @@
     "tabs": {
       "overview": "Vue d'ensemble",
       "users": "Utilisateurs",
+      "trips": "Voyages",
       "signups": "Inscriptions inachevées",
       "kpis": "Indicateurs clés",
       "feedback": "Avis sur l'app",
@@ -692,6 +693,21 @@
     "noMatch": "Aucun avis ne correspond à ces filtres.",
     "errors": {
       "notInstalled": "Les avis ne sont pas encore configurés dans la base de données (support_app_feedback manquant)."
+    }
+  },
+  "trips": {
+    "title": "Voyages",
+    "subtitle": "Tous les voyages publiés par les membres, du départ le plus récent au plus ancien. Cliquez sur un voyage pour voir son voyageur.",
+    "status": "Statut",
+    "allStatuses": "Tous les statuts",
+    "search": "Recherche",
+    "searchPlaceholder": "Ville, pays ou voyageur",
+    "count": "{n} sur {total} voyages",
+    "account": "Compte",
+    "empty": "Aucun voyage pour le moment.",
+    "noMatch": "Aucun voyage ne correspond à ces filtres.",
+    "errors": {
+      "notInstalled": "La liste des voyages n'est pas encore installée dans la base de données (staff_trips est absente)."
     }
   },
   "signups": {
@@ -1554,6 +1570,7 @@
       "notInstalled": "Le détail des membres n'est pas encore installé dans la base de données (staff_user_activity est absente).",
       "more": "Les {n} plus récents sur {total}.",
       "or": "ou",
+      "selectedTrip": "Le voyage choisi",
       "noTrips": "Aucun voyage pour l'instant.",
       "noParcels": "Aucun colis pour l'instant.",
       "tripAlerts": "Alertes pour les nouveaux voyages",

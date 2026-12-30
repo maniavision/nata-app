@@ -663,6 +663,7 @@
     "tabs": {
       "overview": "Resumen",
       "users": "Usuarios",
+      "trips": "Viajes",
       "signups": "Registros sin terminar",
       "kpis": "Métricas clave",
       "feedback": "Opiniones sobre la app",
@@ -692,6 +693,21 @@
     "noMatch": "Ninguna opinión coincide con estos filtros.",
     "errors": {
       "notInstalled": "Las opiniones aún no están configuradas en la base de datos (falta support_app_feedback)."
+    }
+  },
+  "trips": {
+    "title": "Viajes",
+    "subtitle": "Todos los viajes publicados por los miembros, de la salida más reciente a la más antigua. Haz clic en un viaje para ver a su viajero.",
+    "status": "Estado",
+    "allStatuses": "Todos los estados",
+    "search": "Buscar",
+    "searchPlaceholder": "Ciudad, país o viajero",
+    "count": "{n} de {total} viajes",
+    "account": "Cuenta",
+    "empty": "Todavía no hay viajes.",
+    "noMatch": "Ningún viaje coincide con estos filtros.",
+    "errors": {
+      "notInstalled": "La lista de viajes aún no está instalada en la base de datos (falta staff_trips)."
     }
   },
   "signups": {
@@ -1554,6 +1570,7 @@
       "notInstalled": "Los detalles de los miembros aún no están instalados en la base de datos (falta staff_user_activity).",
       "more": "Los {n} más recientes de {total}.",
       "or": "o",
+      "selectedTrip": "El viaje elegido",
       "noTrips": "Aún no hay viajes.",
       "noParcels": "Aún no hay paquetes.",
       "tripAlerts": "Alertas de nuevos viajes",

@@ -467,3 +467,23 @@ export function sampleSignups() {
     })),
   };
 }
+
+// Same shape as public.staff_trips. The first two are trips of sampleUserActivity.
+export function sampleTrips() {
+  const at = (d) => new Date(Date.now() - d * 86400000).toISOString();
+  const on = (d) => at(-d).slice(0, 10);
+  const places = [['Lagos', 'NG'], ['Houston', 'US'], ['Paris', 'FR'], ['Accra', 'GH'], ['Dakar', 'SN']].map(([city, country]) => ({ city, country }));
+  const users = sampleUsers();
+  const trips = Array.from({ length: 18 }, (_, i) => ({
+    id: `t${i + 1}`,
+    from: places[i === 1 ? 2 : i % 5],
+    to: places[i === 1 ? 3 : (i + 1) % 5],
+    departure_date: on(12 - i * 9),
+    arrival_date: on(13 - i * 9),
+    status: i === 0 ? 'live' : ['past', 'completed', 'cancelled', 'pending_review'][i % 4],
+    created_at: at(2 + i * 9),
+    requests: i % 4,
+    traveler: { ...users[i], deleted: i === 4 },
+  }));
+  return { total: trips.length, trips };
+}

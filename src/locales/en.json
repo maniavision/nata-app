@@ -663,6 +663,7 @@
     "tabs": {
       "overview": "Overview",
       "users": "Users",
+      "trips": "Trips",
       "signups": "Unfinished sign-ups",
       "kpis": "Key metrics",
       "feedback": "App feedback",
@@ -692,6 +693,21 @@
     "noMatch": "No feedback matches these filters.",
     "errors": {
       "notInstalled": "App feedback isn't set up in the database yet (support_app_feedback is missing)."
+    }
+  },
+  "trips": {
+    "title": "Trips",
+    "subtitle": "Every trip members have posted, latest departure first. Click a trip to see its traveler.",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "search": "Search",
+    "searchPlaceholder": "City, country or traveler",
+    "count": "{n} of {total} trips",
+    "account": "Account",
+    "empty": "No trips yet.",
+    "noMatch": "No trip matches these filters.",
+    "errors": {
+      "notInstalled": "The list of trips isn't set up in the database yet (staff_trips is missing)."
     }
   },
   "signups": {
@@ -1554,6 +1570,7 @@
       "notInstalled": "User details aren't set up in the database yet (staff_user_activity is missing).",
       "more": "Showing the latest {n} of {total}.",
       "or": "or",
+      "selectedTrip": "The trip you clicked",
       "noTrips": "No trips yet.",
       "noParcels": "No parcels yet.",
       "tripAlerts": "Alerts for new trips",
