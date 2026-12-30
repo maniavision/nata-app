@@ -1696,6 +1696,7 @@
       "country": "País",
       "status": "Verificación",
       "device": "Dispositivo",
+      "appVersion": "Versión de la app",
       "lastSeen": "App · última visita",
       "heardAbout": "Conoció Nata por",
       "createdAt": "Creado el"
@@ -1717,7 +1718,11 @@
       "uninstalled": "Probablemente desinstalada",
       "unknown": "Sin datos aún"
     },
-    "appVersion": "Versión {v}",
+    "columnPicker": {
+      "button": "Columnas ({n} de {total})",
+      "legend": "Columnas que mostrar",
+      "showAll": "Mostrar todas"
+    },
     "heardAbout": {
       "friend": "Amigo o familia",
       "whatsapp": "Grupo de WhatsApp",

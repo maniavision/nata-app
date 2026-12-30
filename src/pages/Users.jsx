@@ -4,6 +4,7 @@ import { supabase } from '../supabase.js';
 import { phoneDigits, showPhone, useFormatters } from '../format.js';
 import StaffPage from '../components/StaffPage.jsx';
 import Pager, { paginate } from '../components/Pager.jsx';
+import ColumnPicker, { useHiddenColumns } from '../components/ColumnPicker.jsx';
 import UserDetails from '../components/UserDetails.jsx';
 
 const LIMIT = 5000; // the most staff_users returns
@@ -125,6 +126,7 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
       country: (u) => (u.country ? fmt.country(u.country) : null),
       verification_status: (u) => statusLabel(u.verification_status),
       platform: (u) => platformLabel(u.platform),
+      app_version: (u) => u.app_version,
       heard_about: (u) => (u.heard_about ? sourceLabel(u.heard_about) : null),
     }[sort.key];
     const sign = sort.dir === 'asc' ? 1 : -1;
@@ -140,7 +142,7 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
       const y = text(b);
       // Blank names and countries always go last, whichever way the column is sorted.
       if (!x || !y) return !x === !y ? 0 : x ? -1 : 1;
-      return sign * x.localeCompare(y, lang, { sensitivity: 'base' });
+      return sign * x.localeCompare(y, lang, { sensitivity: 'base', numeric: sort.key === 'app_version' });
     });
   }, [shown, sort, fmt, statusLabel, platformLabel, sourceLabel, lang]);
 
@@ -154,26 +156,71 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
     [t('users.columns.phone'), showPhone(u.phone) && <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a>],
     [t('users.columns.country'), countryName(u.country)],
     [t('users.columns.status'), statusLabel(u.verification_status)],
-    [
-      t('users.columns.device'),
-      [platformLabel(u.platform), u.app_version && t('users.appVersion').replace('{v}', u.app_version)].filter(Boolean).join(' · '),
-    ],
+    [t('users.columns.device'), platformLabel(u.platform)],
+    [t('users.columns.appVersion'), u.app_version],
     [t('users.columns.lastSeen'), [appStatusLabel(u.app_status), u.last_seen_at && fmt.dateTime(u.last_seen_at)].filter(Boolean).join(' · ')],
     [t('users.columns.heardAbout'), sourceLabel(sourceOf(u)) + (u.heard_about_other ? ` (${u.heard_about_other})` : '')],
     [t('users.columns.createdAt'), fmt.dateTime(u.created_at)],
   ];
 
+  // [sort key, label key, cell content, cell class]
   const COLUMNS = [
-    ['first_name', 'firstName'],
-    ['last_name', 'lastName'],
-    ['phone', 'phone'],
-    ['country', 'country'],
-    ['verification_status', 'status'],
-    ['platform', 'device'],
-    ['last_seen_at', 'lastSeen'],
-    ['heard_about', 'heardAbout'],
-    ['created_at', 'createdAt'],
+    [
+      'first_name',
+      'firstName',
+      (u) => (
+        <button type="button" className="user-open" aria-haspopup="dialog" aria-label={t('users.details.open').replace('{name}', fullName(u))}>
+          {u.first_name || '–'}
+        </button>
+      ),
+    ],
+    ['last_name', 'lastName', (u) => u.last_name || '–'],
+    ['phone', 'phone', (u) => (showPhone(u.phone) ? <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a> : '–')],
+    ['country', 'country', (u) => countryName(u.country)],
+    [
+      'verification_status',
+      'status',
+      (u) => <span className={`pill ${PILL[u.verification_status] ?? 'pill-muted'}`}>{statusLabel(u.verification_status)}</span>,
+    ],
+    ['platform', 'device', (u) => platformLabel(u.platform) || '–'],
+    // The version the member's app reported the last time it was opened.
+    ['app_version', 'appVersion', (u) => u.app_version || '–', (u) => (u.app_version ? undefined : 'muted')],
+    [
+      'last_seen_at',
+      'lastSeen',
+      (u) => (
+        <>
+          <span className={`pill ${APP_PILL[u.app_status] ?? 'pill-muted'}`}>{appStatusLabel(u.app_status)}</span>
+          {u.last_seen_at && (
+            <span className="cell-sub">
+              <time dateTime={u.last_seen_at}>{fmt.dateTime(u.last_seen_at)}</time>
+            </span>
+          )}
+        </>
+      ),
+    ],
+    [
+      'heard_about',
+      'heardAbout',
+      (u) => (
+        <>
+          {sourceLabel(sourceOf(u))}
+          {u.heard_about_other && <span className="cell-sub">“{u.heard_about_other}”</span>}
+        </>
+      ),
+      (u) => (u.heard_about ? undefined : 'muted'),
+    ],
+    ['created_at', 'createdAt', (u) => <time dateTime={u.created_at}>{fmt.dateTime(u.created_at)}</time>],
   ];
+
+  // The first name can't be hidden: it's the button that opens the details.
+  const [hidden, setHidden] = useHiddenColumns('nata.users.hiddenColumns');
+  const columns = COLUMNS.filter(([key]) => key === 'first_name' || !hidden.includes(key));
+  const changeColumns = (next) => {
+    setHidden(next);
+    // Never leave the list sorted by a column that's no longer there.
+    if (next.includes(sort.key)) setSort({ key: 'created_at', dir: 'desc' });
+  };
 
   return (
     <>
@@ -273,16 +320,23 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
 
       {items && (
         <>
-          <p className="period-note">
-            {t('users.count').replace('{n}', fmt.number(shown.length)).replace('{total}', fmt.number(items.length))}
-          </p>
+          <div className="table-tools">
+            <p className="period-note">
+              {t('users.count').replace('{n}', fmt.number(shown.length)).replace('{total}', fmt.number(items.length))}
+            </p>
+            <ColumnPicker
+              columns={COLUMNS.map(([key, label]) => ({ key, label: t(`users.columns.${label}`), locked: key === 'first_name' }))}
+              hidden={hidden}
+              onChange={changeColumns}
+            />
+          </div>
           {shown.length ? (
             <section className="dash-card">
               <div className="table-scroll">
                 <table className="dash-table users-table">
                   <thead>
                     <tr>
-                      {COLUMNS.map(([key, label]) => {
+                      {columns.map(([key, label]) => {
                         const active = sort.key === key;
                         return (
                           <th key={key} aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
@@ -301,40 +355,11 @@ function UsersContent({ demoUsers, demoActivity, demoContact, reload, onFetching
                     {view.rows.map((u) => (
                       // The phone link keeps working on its own; the name is a button for keyboards and screen readers.
                       <tr key={u.id} onClick={(e) => !e.target.closest('a') && setOpened(u)}>
-                        <td>
-                          <button type="button" className="user-open" aria-haspopup="dialog" aria-label={t('users.details.open').replace('{name}', fullName(u))}>
-                            {u.first_name || '–'}
-                          </button>
-                        </td>
-                        <td>{u.last_name || '–'}</td>
-                        <td className="nowrap">
-                          {showPhone(u.phone) ? <a href={`tel:${showPhone(u.phone)}`}>{showPhone(u.phone)}</a> : '–'}
-                        </td>
-                        <td>{countryName(u.country)}</td>
-                        <td>
-                          <span className={`pill ${PILL[u.verification_status] ?? 'pill-muted'}`}>
-                            {statusLabel(u.verification_status)}
-                          </span>
-                        </td>
-                        <td className="nowrap">
-                          {platformLabel(u.platform) || '–'}
-                          {u.app_version && <span className="cell-sub">{t('users.appVersion').replace('{v}', u.app_version)}</span>}
-                        </td>
-                        <td className="nowrap">
-                          <span className={`pill ${APP_PILL[u.app_status] ?? 'pill-muted'}`}>{appStatusLabel(u.app_status)}</span>
-                          {u.last_seen_at && (
-                            <span className="cell-sub">
-                              <time dateTime={u.last_seen_at}>{fmt.dateTime(u.last_seen_at)}</time>
-                            </span>
-                          )}
-                        </td>
-                        <td className={u.heard_about ? undefined : 'muted'}>
-                          {sourceLabel(sourceOf(u))}
-                          {u.heard_about_other && <span className="cell-sub">“{u.heard_about_other}”</span>}
-                        </td>
-                        <td>
-                          <time dateTime={u.created_at}>{fmt.dateTime(u.created_at)}</time>
-                        </td>
+                        {columns.map(([key, , cell, className]) => (
+                          <td key={key} className={className?.(u)}>
+                            {cell(u)}
+                          </td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>

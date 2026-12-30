@@ -1696,6 +1696,7 @@
       "country": "Country",
       "status": "Verification",
       "device": "Device",
+      "appVersion": "App version",
       "lastSeen": "App · last seen",
       "heardAbout": "Heard about Nata",
       "createdAt": "Created at"
@@ -1717,7 +1718,11 @@
       "uninstalled": "Likely uninstalled",
       "unknown": "No data yet"
     },
-    "appVersion": "Version {v}",
+    "columnPicker": {
+      "button": "Columns ({n} of {total})",
+      "legend": "Columns to show",
+      "showAll": "Show all"
+    },
     "heardAbout": {
       "friend": "Friend or family",
       "whatsapp": "WhatsApp group",
