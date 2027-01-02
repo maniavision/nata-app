@@ -1337,7 +1337,21 @@
         "label": "Livraisons bloquées",
         "suffix": "bloquées",
         "line": "Bloquées après 5 codes de livraison erronés"
+      },
+      "wanted": {
+        "label": "Trajets demandés",
+        "line": "Cherchés ces 30 derniers jours, sans voyageur"
       }
+    },
+    "wanted": {
+      "note": "Cherchés ces 30 derniers jours sans voyageur, les plus demandés d'abord. Un membre compte une fois ; un visiteur non connecté compte à chaque recherche.",
+      "empty": "Chaque trajet cherché ces 30 derniers jours avait un voyageur.",
+      "peopleOne": "1 personne",
+      "peopleMany": "{n} personnes",
+      "searchesOne": "1 recherche",
+      "searchesMany": "{n} recherches",
+      "last": "Dernière recherche : {date}",
+      "anywhere": "N'importe où"
     },
     "activity": {
       "title": "Activité récente",

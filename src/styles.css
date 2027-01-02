@@ -1522,3 +1522,4 @@ html.details-open { overflow: hidden; }
 .column-picker-menu input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
 .column-picker-menu .link-btn { justify-self: start; padding: 8px 10px; }
 .column-picker-menu .link-btn:disabled { opacity: 0.45; cursor: default; }
+.work-wanted-note { margin-bottom: 14px; }

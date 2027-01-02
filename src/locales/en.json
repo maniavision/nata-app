@@ -1337,7 +1337,21 @@
         "label": "Locked deliveries",
         "suffix": "locked",
         "line": "Locked after 5 wrong delivery codes"
+      },
+      "wanted": {
+        "label": "Wanted routes",
+        "line": "Searched in the last 30 days, with no traveler"
       }
+    },
+    "wanted": {
+      "note": "Searched in the last 30 days with no traveler, most wanted first. Members count once; visitors who aren't signed in count once per search.",
+      "empty": "Every route searched in the last 30 days had a traveler.",
+      "peopleOne": "1 person",
+      "peopleMany": "{n} people",
+      "searchesOne": "1 search",
+      "searchesMany": "{n} searches",
+      "last": "Last searched {date}",
+      "anywhere": "Anywhere"
     },
     "activity": {
       "title": "Recent activity",

@@ -249,6 +249,29 @@ export function sampleWorkApi() {
       return wait();
     },
     ticketReviews: () => wait([...state.tickets]),
+    wantedRoutes: () =>
+      wait(
+        [
+          ['FR', 'Paris', 'CG', 'Brazzaville', 1450, 1312],
+          ['US', 'New York', 'GB', 'London', 58, 41],
+          ['CG', 'Brazzaville', 'FR', 'Paris', 32, 30],
+          ['CG', 'Pointe-Noire', 'MA', 'Casablanca', 21, 20],
+          ['BE', null, 'CD', 'Kinshasa', 14, 9],
+          [null, null, 'SN', 'Dakar', 9, 9],
+          ['CA', 'Montréal', 'CM', null, 6, 5],
+          ['NG', 'Lagos', 'US', 'Houston', 3, 2],
+          ['GH', 'Accra', 'DE', 'Berlin', 2, 1],
+          ['KE', 'Nairobi', 'AE', 'Dubai', 1, 1],
+        ].map(([dc, d, ac, a, searches, people], i) => ({
+          departure_country: dc,
+          departure_city: d,
+          arrival_country: ac,
+          arrival_city: a,
+          searches,
+          people,
+          last_searched_at: ago(2 + i * 31),
+        })),
+      ),
     ticketUrl: () => wait(IMG),
     reviewTicket: (tripId, approve) => {
       const r = take('tickets', (x) => x.trip_id === tripId);

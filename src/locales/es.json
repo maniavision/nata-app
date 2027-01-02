@@ -1337,7 +1337,21 @@
         "label": "Entregas bloqueadas",
         "suffix": "bloqueadas",
         "line": "Bloqueadas tras 5 códigos de entrega erróneos"
+      },
+      "wanted": {
+        "label": "Rutas buscadas",
+        "line": "Buscadas en los últimos 30 días, sin viajero"
       }
+    },
+    "wanted": {
+      "note": "Buscadas en los últimos 30 días sin viajero, las más buscadas primero. Cada miembro cuenta una vez; un visitante sin sesión cuenta en cada búsqueda.",
+      "empty": "Todas las rutas buscadas en los últimos 30 días tenían un viajero.",
+      "peopleOne": "1 persona",
+      "peopleMany": "{n} personas",
+      "searchesOne": "1 búsqueda",
+      "searchesMany": "{n} búsquedas",
+      "last": "Última búsqueda: {date}",
+      "anywhere": "Cualquier lugar"
     },
     "activity": {
       "title": "Actividad reciente",

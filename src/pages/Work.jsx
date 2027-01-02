@@ -4,11 +4,14 @@ import { useI18n } from '../i18n.jsx';
 import { supabase } from '../supabase.js';
 import { useFormatters } from '../format.js';
 import StaffPage from '../components/StaffPage.jsx';
+import Pager, { paginate } from '../components/Pager.jsx';
 
 // The app's Profile › Support tools for Nata staff (20240154_support_tools.sql and later).
 // Every RPC refuses anyone not in nata.admins, so StaffPage's check is a convenience, not the guard.
 
 const LINK_SECONDS = 600;
+const WANTED_DAYS = 30;
+const WANTED_PAGE_SIZE = 8;
 
 function realApi() {
   const rpc = async (name, params) => {
@@ -54,6 +57,7 @@ function realApi() {
     ticketUrl: (path) => signed('trip-receipts', path),
     reviewTicket: (tripId, approve, note) =>
       rpc('support_review_ticket', { p_trip: tripId, p_approve: approve, p_note: note }),
+    wantedRoutes: () => rpc('support_unmatched_routes', { p_days: WANTED_DAYS }),
   };
 }
 
@@ -64,6 +68,7 @@ const SECTIONS = [
   { key: 'tickets', count: 'ticket_reviews', tone: 'amber' },
   { key: 'failed', count: 'failed_payments', tone: 'red' },
   { key: 'locked', count: 'locked_deliveries', tone: 'amber' },
+  { key: 'wanted', tone: 'teal' }, // nothing to handle, so no count (as in the app)
 ];
 
 export default function Work({ demoApi = null }) {
@@ -116,6 +121,7 @@ function WorkContent({ demoApi, reload }) {
           {section === 'tickets' && <TicketReviews api={api} reload={reload} notify={notify} />}
           {section === 'failed' && <FailedPayments api={api} reload={reload} notify={notify} />}
           {section === 'locked' && <LockedDeliveries api={api} reload={reload} notify={notify} />}
+          {section === 'wanted' && <WantedRoutes api={api} reload={reload} />}
         </>
       ) : (
         <Hub api={api} reload={reload} onOpen={go} />
@@ -210,9 +216,11 @@ function Hub({ api, reload, onOpen }) {
             return (
               <button key={key} type="button" className={`work-card tone-${tone}${n ? ' has-items' : ''}`} onClick={() => onOpen(key)}>
                 <span className="work-card-label">{t(`work.summary.${key}.label`)}</span>
-                <span className="work-card-count">
-                  <b>{fmt.number(n)}</b> {t(`work.summary.${key}.suffix`)}
-                </span>
+                {count && (
+                  <span className="work-card-count">
+                    <b>{fmt.number(n)}</b> {t(`work.summary.${key}.suffix`)}
+                  </span>
+                )}
                 <span className="work-card-line">{t(`work.summary.${key}.line`)}</span>
                 <span className="work-card-arrow" aria-hidden="true">
                   →
@@ -956,6 +964,46 @@ function LockedDeliveries({ api, reload, notify }) {
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+// ── Wanted routes ────────────────────────────────────────────────────────────
+
+// Routes searched in the last 30 days with no traveler on them, most wanted first (the server sends 50 at most).
+function WantedRoutes({ api, reload }) {
+  const { t, lang } = useI18n();
+  const fmt = useFormatters(lang);
+  const list = useLoad(api.wantedRoutes, [reload]);
+  const [page, setPage] = useState(1);
+  const view = paginate(list.data ?? [], page, WANTED_PAGE_SIZE);
+  const place = (city, country) => [city, country && fmt.country(country)].filter(Boolean).join(', ') || t('work.wanted.anywhere');
+  const count = (key, n) => t(`work.wanted.${key}${n === 1 ? 'One' : 'Many'}`).replace('{n}', fmt.number(n));
+  return (
+    <>
+      <p className="work-muted work-wanted-note">{t('work.wanted.note')}</p>
+      <Status error={list.error} data={list.data} empty={t('work.wanted.empty')} />
+      <ul className="work-list">
+        {view.rows.map((r) => (
+          <li key={[r.departure_country, r.departure_city, r.arrival_country, r.arrival_city].join('|')} className="work-item">
+            <div className="work-item-head work-item-static">
+              <div>
+                <b>
+                  {place(r.departure_city, r.departure_country)} → {place(r.arrival_city, r.arrival_country)}
+                </b>
+                <span className="work-muted">
+                  {[
+                    count('people', Number(r.people)),
+                    count('searches', Number(r.searches)),
+                    t('work.wanted.last').replace('{date}', fmt.dateTime(r.last_searched_at)),
+                  ].join(' · ')}
+                </span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <Pager view={view} total={list.data?.length ?? 0} onPage={setPage} />
     </>
   );
 }
